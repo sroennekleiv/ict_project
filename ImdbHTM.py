@@ -27,7 +27,7 @@ def default_args(**kwargs):
         parser.add_argument("--literal-budget", default=34, type=int) # Number of literals in the first layer of the hierarchy
         parser.add_argument("--number-of-alternatives", default=236, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
-        parser.add_argument("--number-of-copies", default=1, type=int) # Synonym grupper
+        parser.add_argument("--number-of-copies", default=3, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
         parser.add_argument("--optuna-search", action="store_true")
         parser.add_argument("--trials", default=25, type=int)
@@ -154,14 +154,14 @@ X_test = SKB.transform(X_test)
 
 if args.optuna_search:
         def objective(trial):
-                #T=127
+                T=127
                 s=21.94
-                alternatives=236
+                #alternatives=236
                 literal_budget=35
-                T = trial.suggest_int("T", 100, 4000, log=True)
+                #T = trial.suggest_int("T", 100, 4000, log=True)
                 #s = trial.suggest_float("s", 2.0, 30.0, log=True)
                 #literal_budget = trial.suggest_int("literal_budget", 2, 50)
-                #alternatives = trial.suggest_int("number_of_alternatives", 10, 1000, log=True)
+                alternatives = trial.suggest_int("number_of_alternatives", 10, 1000, log=True)
 
                 model = MultiClassTsetlinMachine(
                         args.number_of_clauses,
@@ -189,8 +189,8 @@ if args.optuna_search:
                 return validation_accuracy
 
         study = optuna.create_study(
-                study_name="imdb_htm_optimization",
-                storage="sqlite:///imdb_htm_optimization_copy1.db",
+                study_name="imdb_htm_optimization_alt",
+                storage="sqlite:///imdb_htm_optimization_copy3.db",
                 load_if_exists=True,
                 direction="maximize",
                 sampler=optuna.samplers.TPESampler(seed=42),
