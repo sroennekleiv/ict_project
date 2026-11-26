@@ -1,0 +1,560 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795432897.968344  143346 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[I 2026-11-23 11:22:16,435] Using an existing study with `study_name='imdb_htm_optimization'` instead of creating a new one.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:26:49,195] Trial 76 finished with value: 77.4 and parameters: {'number_of_alternatives': 80}. Best is trial 25 with value: 80.66.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:32:18,745] Trial 77 finished with value: 81.47999999999999 and parameters: {'number_of_alternatives': 574}. Best is trial 77 with value: 81.47999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:38:20,697] Trial 78 finished with value: 83.32000000000001 and parameters: {'number_of_alternatives': 868}. Best is trial 78 with value: 83.32000000000001.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:44:02,238] Trial 79 finished with value: 83.17999999999999 and parameters: {'number_of_alternatives': 850}. Best is trial 78 with value: 83.32000000000001.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:50:09,017] Trial 80 finished with value: 83.5 and parameters: {'number_of_alternatives': 948}. Best is trial 80 with value: 83.5.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 11:55:49,031] Trial 81 finished with value: 83.26 and parameters: {'number_of_alternatives': 805}. Best is trial 80 with value: 83.5.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:01:34,492] Trial 82 finished with value: 83.8 and parameters: {'number_of_alternatives': 923}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:07:20,096] Trial 83 finished with value: 83.72 and parameters: {'number_of_alternatives': 929}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:13:05,679] Trial 84 finished with value: 83.78 and parameters: {'number_of_alternatives': 922}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:18:51,631] Trial 85 finished with value: 82.26 and parameters: {'number_of_alternatives': 920}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:24:57,876] Trial 86 finished with value: 83.67999999999999 and parameters: {'number_of_alternatives': 921}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:30:45,348] Trial 87 finished with value: 83.7 and parameters: {'number_of_alternatives': 943}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:36:30,516] Trial 88 finished with value: 78.94 and parameters: {'number_of_alternatives': 914}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:42:16,998] Trial 89 finished with value: 81.39999999999999 and parameters: {'number_of_alternatives': 939}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:48:20,373] Trial 90 finished with value: 82.78 and parameters: {'number_of_alternatives': 903}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 12:54:02,443] Trial 91 finished with value: 82.66 and parameters: {'number_of_alternatives': 886}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Downloading dataset...
+Producing bit representation...
+Selecting features...
+Trial 76, epoch 1: validation accuracy = 75.10%
+Trial 76, epoch 2: validation accuracy = 70.92%
+Trial 76, epoch 3: validation accuracy = 76.00%
+Trial 76, epoch 4: validation accuracy = 76.48%
+Trial 76, epoch 5: validation accuracy = 76.94%
+Trial 76, epoch 6: validation accuracy = 72.42%
+Trial 76, epoch 7: validation accuracy = 77.08%
+Trial 76, epoch 8: validation accuracy = 75.92%
+Trial 76, epoch 9: validation accuracy = 75.04%
+Trial 76, epoch 10: validation accuracy = 77.40%
+Trial 77, epoch 1: validation accuracy = 73.54%
+Trial 77, epoch 2: validation accuracy = 79.46%
+Trial 77, epoch 3: validation accuracy = 78.06%
+Trial 77, epoch 4: validation accuracy = 79.10%
+Trial 77, epoch 5: validation accuracy = 81.72%
+Trial 77, epoch 6: validation accuracy = 81.72%
+Trial 77, epoch 7: validation accuracy = 82.08%
+Trial 77, epoch 8: validation accuracy = 81.56%
+Trial 77, epoch 9: validation accuracy = 82.16%
+Trial 77, epoch 10: validation accuracy = 81.48%
+Trial 78, epoch 1: validation accuracy = 71.14%
+Trial 78, epoch 2: validation accuracy = 81.90%
+Trial 78, epoch 3: validation accuracy = 78.46%
+Trial 78, epoch 4: validation accuracy = 81.98%
+Trial 78, epoch 5: validation accuracy = 81.98%
+Trial 78, epoch 6: validation accuracy = 82.26%
+Trial 78, epoch 7: validation accuracy = 83.18%
+Trial 78, epoch 8: validation accuracy = 83.06%
+Trial 78, epoch 9: validation accuracy = 80.86%
+Trial 78, epoch 10: validation accuracy = 83.32%
+Trial 79, epoch 1: validation accuracy = 70.38%
+Trial 79, epoch 2: validation accuracy = 78.50%
+Trial 79, epoch 3: validation accuracy = 81.76%
+Trial 79, epoch 4: validation accuracy = 79.44%
+Trial 79, epoch 5: validation accuracy = 83.02%
+Trial 79, epoch 6: validation accuracy = 79.80%
+Trial 79, epoch 7: validation accuracy = 83.00%
+Trial 79, epoch 8: validation accuracy = 83.12%
+Trial 79, epoch 9: validation accuracy = 83.48%
+Trial 79, epoch 10: validation accuracy = 83.18%
+Trial 80, epoch 1: validation accuracy = 81.98%
+Trial 80, epoch 2: validation accuracy = 81.00%
+Trial 80, epoch 3: validation accuracy = 81.76%
+Trial 80, epoch 4: validation accuracy = 82.66%
+Trial 80, epoch 5: validation accuracy = 81.68%
+Trial 80, epoch 6: validation accuracy = 83.20%
+Trial 80, epoch 7: validation accuracy = 83.12%
+Trial 80, epoch 8: validation accuracy = 83.60%
+Trial 80, epoch 9: validation accuracy = 83.30%
+Trial 80, epoch 10: validation accuracy = 83.50%
+Trial 81, epoch 1: validation accuracy = 72.92%
+Trial 81, epoch 2: validation accuracy = 82.10%
+Trial 81, epoch 3: validation accuracy = 81.22%
+Trial 81, epoch 4: validation accuracy = 80.24%
+Trial 81, epoch 5: validation accuracy = 82.68%
+Trial 81, epoch 6: validation accuracy = 82.62%
+Trial 81, epoch 7: validation accuracy = 83.34%
+Trial 81, epoch 8: validation accuracy = 82.76%
+Trial 81, epoch 9: validation accuracy = 82.80%
+Trial 81, epoch 10: validation accuracy = 83.26%
+Trial 82, epoch 1: validation accuracy = 76.62%
+Trial 82, epoch 2: validation accuracy = 76.38%
+Trial 82, epoch 3: validation accuracy = 76.60%
+Trial 82, epoch 4: validation accuracy = 83.22%
+Trial 82, epoch 5: validation accuracy = 81.82%
+Trial 82, epoch 6: validation accuracy = 80.80%
+Trial 82, epoch 7: validation accuracy = 82.38%
+Trial 82, epoch 8: validation accuracy = 83.50%
+Trial 82, epoch 9: validation accuracy = 81.50%
+Trial 82, epoch 10: validation accuracy = 83.80%
+Trial 83, epoch 1: validation accuracy = 80.54%
+Trial 83, epoch 2: validation accuracy = 70.88%
+Trial 83, epoch 3: validation accuracy = 79.74%
+Trial 83, epoch 4: validation accuracy = 81.28%
+Trial 83, epoch 5: validation accuracy = 83.48%
+Trial 83, epoch 6: validation accuracy = 83.22%
+Trial 83, epoch 7: validation accuracy = 83.32%
+Trial 83, epoch 8: validation accuracy = 80.24%
+Trial 83, epoch 9: validation accuracy = 79.48%
+Trial 83, epoch 10: validation accuracy = 83.72%
+Trial 84, epoch 1: validation accuracy = 81.52%
+Trial 84, epoch 2: validation accuracy = 79.04%
+Trial 84, epoch 3: validation accuracy = 79.06%
+Trial 84, epoch 4: validation accuracy = 83.16%
+Trial 84, epoch 5: validation accuracy = 83.10%
+Trial 84, epoch 6: validation accuracy = 83.72%
+Trial 84, epoch 7: validation accuracy = 83.20%
+Trial 84, epoch 8: validation accuracy = 83.80%
+Trial 84, epoch 9: validation accuracy = 81.98%
+Trial 84, epoch 10: validation accuracy = 83.78%
+Trial 85, epoch 1: validation accuracy = 75.14%
+Trial 85, epoch 2: validation accuracy = 73.12%
+Trial 85, epoch 3: validation accuracy = 81.24%
+Trial 85, epoch 4: validation accuracy = 83.28%
+Trial 85, epoch 5: validation accuracy = 82.46%
+Trial 85, epoch 6: validation accuracy = 83.14%
+Trial 85, epoch 7: validation accuracy = 81.42%
+Trial 85, epoch 8: validation accuracy = 82.86%
+Trial 85, epoch 9: validation accuracy = 82.10%
+Trial 85, epoch 10: validation accuracy = 82.26%
+Trial 86, epoch 1: validation accuracy = 76.74%
+Trial 86, epoch 2: validation accuracy = 77.36%
+Trial 86, epoch 3: validation accuracy = 82.86%
+Trial 86, epoch 4: validation accuracy = 82.00%
+Trial 86, epoch 5: validation accuracy = 82.72%
+Trial 86, epoch 6: validation accuracy = 82.90%
+Trial 86, epoch 7: validation accuracy = 81.98%
+Trial 86, epoch 8: validation accuracy = 82.86%
+Trial 86, epoch 9: validation accuracy = 83.44%
+Trial 86, epoch 10: validation accuracy = 83.68%
+Trial 87, epoch 1: validation accuracy = 78.72%
+Trial 87, epoch 2: validation accuracy = 77.28%
+Trial 87, epoch 3: validation accuracy = 82.84%
+Trial 87, epoch 4: validation accuracy = 83.00%
+Trial 87, epoch 5: validation accuracy = 82.76%
+Trial 87, epoch 6: validation accuracy = 83.12%
+Trial 87, epoch 7: validation accuracy = 82.64%
+Trial 87, epoch 8: validation accuracy = 83.64%
+Trial 87, epoch 9: validation accuracy = 83.06%
+Trial 87, epoch 10: validation accuracy = 83.70%
+Trial 88, epoch 1: validation accuracy = 82.20%
+Trial 88, epoch 2: validation accuracy = 83.02%
+Trial 88, epoch 3: validation accuracy = 82.70%
+Trial 88, epoch 4: validation accuracy = 82.68%
+Trial 88, epoch 5: validation accuracy = 82.24%
+Trial 88, epoch 6: validation accuracy = 82.88%
+Trial 88, epoch 7: validation accuracy = 82.18%
+Trial 88, epoch 8: validation accuracy = 82.62%
+Trial 88, epoch 9: validation accuracy = 82.90%
+Trial 88, epoch 10: validation accuracy = 78.94%
+Trial 89, epoch 1: validation accuracy = 61.72%
+Trial 89, epoch 2: validation accuracy = 79.24%
+Trial 89, epoch 3: validation accuracy = 80.60%
+Trial 89, epoch 4: validation accuracy = 83.00%
+Trial 89, epoch 5: validation accuracy = 79.42%
+Trial 89, epoch 6: validation accuracy = 83.32%
+Trial 89, epoch 7: validation accuracy = 81.90%
+Trial 89, epoch 8: validation accuracy = 83.52%
+Trial 89, epoch 9: validation accuracy = 83.66%
+Trial 89, epoch 10: validation accuracy = 81.40%
+Trial 90, epoch 1: validation accuracy = 77.02%
+Trial 90, epoch 2: validation accuracy = 82.40%
+Trial 90, epoch 3: validation accuracy = 80.40%
+Trial 90, epoch 4: validation accuracy = 82.12%
+Trial 90, epoch 5: validation accuracy = 81.74%
+Trial 90, epoch 6: validation accuracy = 80.18%
+Trial 90, epoch 7: validation accuracy = 83.18%
+Trial 90, epoch 8: validation accuracy = 83.16%
+Trial 90, epoch 9: validation accuracy = 83.36%
+Trial 90, epoch 10: validation accuracy = 82.78%
+Trial 91, epoch 1: validation accuracy = 81.24%
+Trial 91, epoch 2: validation accuracy = 80.64%
+Trial 91, epoch 3: validation accuracy = 81.66%
+Trial 91, epoch 4: validation accuracy = 81.52%
+Trial 91, epoch 5: validation accuracy = 82.88%
+Trial 91, epoch 6: validation accuracy = 82.02%
+Trial 91, epoch 7: validation accuracy = 82.76%
+Trial 91, epoch 8: validation accuracy = 83.40%
+Trial 91, epoch 9: validation accuracy = 83.36%
+Trial 91, epoch 10: validation accuracy = 82.66%
+Trial 92, epoch 1: validation accuracy = 81.78%
+Trial 92, epoch 2: validation accuracy = 78.42%
+Trial 92, epoch 3: validation accuracy = 81.28%
+Trial 92, epoch 4: validation accuracy = 79.06%
+Trial 92, epoch 5: validation accuracy = 79.40%
+Trial 92, epoch 6: validation accuracy = 83.12%
+Trial 92, epoch 7: validation accuracy = 83.10%
+Trial 92, epoch 8: validation accuracy = 83.12%
+Trial 92, epoch 9: validation accuracy = 82.84%[I 2026-11-23 12:59:47,670] Trial 92 finished with value: 83.56 and parameters: {'number_of_alternatives': 913}. Best is trial 82 with value: 83.8.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:05:34,826] Trial 93 finished with value: 83.88 and parameters: {'number_of_alternatives': 944}. Best is trial 93 with value: 83.88.
+[I 2026-11-23 13:11:19,427] Trial 94 finished with value: 82.74000000000001 and parameters: {'number_of_alternatives': 943}. Best is trial 93 with value: 83.88.
+[I 2026-11-23 13:17:03,335] Trial 95 finished with value: 81.6 and parameters: {'number_of_alternatives': 944}. Best is trial 93 with value: 83.88.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:22:51,180] Trial 96 finished with value: 83.89999999999999 and parameters: {'number_of_alternatives': 968}. Best is trial 96 with value: 83.89999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:29:01,338] Trial 97 finished with value: 83.48 and parameters: {'number_of_alternatives': 999}. Best is trial 96 with value: 83.89999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:34:44,911] Trial 98 finished with value: 81.78 and parameters: {'number_of_alternatives': 453}. Best is trial 96 with value: 83.89999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:40:09,877] Trial 99 finished with value: 81.46 and parameters: {'number_of_alternatives': 490}. Best is trial 96 with value: 83.89999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:157: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_prepare = SourceModule(parameters + kernels.code_header + kernels.code_prepare, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+[I 2026-11-23 13:45:59,471] Trial 100 finished with value: 83.84 and parameters: {'number_of_alternatives': 985}. Best is trial 96 with value: 83.89999999999999.
+
+Trial 92, epoch 10: validation accuracy = 83.56%
+Trial 93, epoch 1: validation accuracy = 82.68%
+Trial 93, epoch 2: validation accuracy = 75.78%
+Trial 93, epoch 3: validation accuracy = 82.84%
+Trial 93, epoch 4: validation accuracy = 82.36%
+Trial 93, epoch 5: validation accuracy = 83.22%
+Trial 93, epoch 6: validation accuracy = 81.14%
+Trial 93, epoch 7: validation accuracy = 83.02%
+Trial 93, epoch 8: validation accuracy = 83.44%
+Trial 93, epoch 9: validation accuracy = 82.64%
+Trial 93, epoch 10: validation accuracy = 83.88%
+Trial 94, epoch 1: validation accuracy = 82.36%
+Trial 94, epoch 2: validation accuracy = 80.70%
+Trial 94, epoch 3: validation accuracy = 82.76%
+Trial 94, epoch 4: validation accuracy = 83.30%
+Trial 94, epoch 5: validation accuracy = 83.50%
+Trial 94, epoch 6: validation accuracy = 78.66%
+Trial 94, epoch 7: validation accuracy = 83.64%
+Trial 94, epoch 8: validation accuracy = 83.16%
+Trial 94, epoch 9: validation accuracy = 82.64%
+Trial 94, epoch 10: validation accuracy = 82.74%
+Trial 95, epoch 1: validation accuracy = 81.48%
+Trial 95, epoch 2: validation accuracy = 81.82%
+Trial 95, epoch 3: validation accuracy = 79.30%
+Trial 95, epoch 4: validation accuracy = 83.02%
+Trial 95, epoch 5: validation accuracy = 79.22%
+Trial 95, epoch 6: validation accuracy = 81.48%
+Trial 95, epoch 7: validation accuracy = 83.38%
+Trial 95, epoch 8: validation accuracy = 83.40%
+Trial 95, epoch 9: validation accuracy = 83.02%
+Trial 95, epoch 10: validation accuracy = 81.60%
+Trial 96, epoch 1: validation accuracy = 59.38%
+Trial 96, epoch 2: validation accuracy = 77.36%
+Trial 96, epoch 3: validation accuracy = 82.42%
+Trial 96, epoch 4: validation accuracy = 80.04%
+Trial 96, epoch 5: validation accuracy = 82.66%
+Trial 96, epoch 6: validation accuracy = 83.58%
+Trial 96, epoch 7: validation accuracy = 82.44%
+Trial 96, epoch 8: validation accuracy = 83.36%
+Trial 96, epoch 9: validation accuracy = 83.48%
+Trial 96, epoch 10: validation accuracy = 83.90%
+Trial 97, epoch 1: validation accuracy = 82.02%
+Trial 97, epoch 2: validation accuracy = 79.74%
+Trial 97, epoch 3: validation accuracy = 83.48%
+Trial 97, epoch 4: validation accuracy = 83.66%
+Trial 97, epoch 5: validation accuracy = 82.66%
+Trial 97, epoch 6: validation accuracy = 82.46%
+Trial 97, epoch 7: validation accuracy = 83.88%
+Trial 97, epoch 8: validation accuracy = 83.62%
+Trial 97, epoch 9: validation accuracy = 83.26%
+Trial 97, epoch 10: validation accuracy = 83.48%
+Trial 98, epoch 1: validation accuracy = 80.98%
+Trial 98, epoch 2: validation accuracy = 80.80%
+Trial 98, epoch 3: validation accuracy = 80.38%
+Trial 98, epoch 4: validation accuracy = 80.94%
+Trial 98, epoch 5: validation accuracy = 80.70%
+Trial 98, epoch 6: validation accuracy = 81.00%
+Trial 98, epoch 7: validation accuracy = 79.06%
+Trial 98, epoch 8: validation accuracy = 81.04%
+Trial 98, epoch 9: validation accuracy = 81.40%
+Trial 98, epoch 10: validation accuracy = 81.78%
+Trial 99, epoch 1: validation accuracy = 75.24%
+Trial 99, epoch 2: validation accuracy = 80.44%
+Trial 99, epoch 3: validation accuracy = 80.26%
+Trial 99, epoch 4: validation accuracy = 80.72%
+Trial 99, epoch 5: validation accuracy = 80.70%
+Trial 99, epoch 6: validation accuracy = 79.08%
+Trial 99, epoch 7: validation accuracy = 81.34%
+Trial 99, epoch 8: validation accuracy = 80.94%
+Trial 99, epoch 9: validation accuracy = 80.58%
+Trial 99, epoch 10: validation accuracy = 81.46%
+Trial 100, epoch 1: validation accuracy = 82.58%
+Trial 100, epoch 2: validation accuracy = 80.92%
+Trial 100, epoch 3: validation accuracy = 80.78%
+Trial 100, epoch 4: validation accuracy = 81.74%
+Trial 100, epoch 5: validation accuracy = 83.74%
+Trial 100, epoch 6: validation accuracy = 82.68%
+Trial 100, epoch 7: validation accuracy = 82.58%
+Trial 100, epoch 8: validation accuracy = 83.84%
+Trial 100, epoch 9: validation accuracy = 81.38%
+Trial 100, epoch 10: validation accuracy = 83.84%
+Best validation accuracy: 83.89999999999999
+Best parameters: {'number_of_alternatives': 968}

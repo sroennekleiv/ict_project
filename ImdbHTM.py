@@ -1,6 +1,8 @@
 import numpy as np
 from time import time
 from datetime import datetime
+import json
+from pathlib import Path
 
 import keras
 import optuna
@@ -11,6 +13,7 @@ from sklearn.feature_selection import chi2
 from keras.datasets import imdb
 
 from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report, confusion_matrix
 
 from PyHierarchicalTsetlinMachineCUDA.tm import MultiClassTsetlinMachine
 import PyHierarchicalTsetlinMachineCUDA.tm as htm
@@ -27,17 +30,71 @@ def default_args(**kwargs):
         parser.add_argument("--literal-budget", default=34, type=int) # Number of literals in the first layer of the hierarchy
         parser.add_argument("--number-of-alternatives", default=236, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
-        parser.add_argument("--number-of-copies", default=3, type=int) # Synonym grupper
+        parser.add_argument("--number_of_copies", default=1, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
         parser.add_argument("--optuna-search", action="store_true")
         parser.add_argument("--trials", default=25, type=int)
+        parser.add_argument(
+                "--metrics-dir",
+                type=Path,
+                default=Path("classification_metrics"),
+                help="Directory for classification reports and confusion matrices",
+        )
+
         args = parser.parse_args()
+        if args.epochs < 1:
+                parser.error("--epochs must be at least 1")
         for key, value in kwargs.items():
                 if key in args.__dict__:
                         setattr(args, key, value)
         return args
 
 args = default_args()
+
+CLASS_LABELS = [0, 1]
+CLASS_NAMES = ["negative", "positive"]
+
+
+def calculate_classification_metrics(labels, predictions):
+        report = classification_report(
+                labels,
+                predictions,
+                labels=CLASS_LABELS,
+                target_names=CLASS_NAMES,
+                digits=4,
+                output_dict=True,
+                zero_division=0,
+        )
+        matrix = confusion_matrix(
+                labels,
+                predictions,
+                labels=CLASS_LABELS,
+        )
+        return report, matrix.tolist()
+
+
+def print_classification_metrics(labels, predictions):
+        print(
+                classification_report(
+                        labels,
+                        predictions,
+                        labels=CLASS_LABELS,
+                        target_names=CLASS_NAMES,
+                        digits=4,
+                        zero_division=0,
+                )
+        )
+        matrix = confusion_matrix(labels, predictions, labels=CLASS_LABELS)
+        print("Confusion matrix (rows: actual, columns: predicted)")
+        print("             negative  positive")
+        print(f"negative     {matrix[0, 0]:8d}  {matrix[0, 1]:8d}")
+        print(f"positive     {matrix[1, 0]:8d}  {matrix[1, 1]:8d}")
+
+
+def save_metrics(path, payload):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as output_file:
+                json.dump(payload, output_file, indent=2)
 
 MAX_NGRAM = 2
 
@@ -146,7 +203,7 @@ selected_features = SKB.get_support(indices=True)
 selected_phrases = [bit_nr_phrase[int(original_bit)] for original_bit in selected_features]
 
 #print("Selected words ngrams used by the Tsetlin Machine:")
-#or tm_feature_nr, phrase in enumerate(selected_phrases):
+#for tm_feature_nr, phrase in enumerate(selected_phrases):
  #   print("%3d -> %s" % (tm_feature_nr, phrase))
 
 X_train = SKB.transform(X_train)
@@ -154,14 +211,15 @@ X_test = SKB.transform(X_test)
 
 if args.optuna_search:
         def objective(trial):
-                T=127
-                s=21.94
-                #alternatives=236
-                literal_budget=35
-                #T = trial.suggest_int("T", 100, 4000, log=True)
+                #Best parameters: {'T': 138, 's': 19.90672706910769, 'literal_budget': 34, 'number_of_alternatives': 564}
+                T=138
+                s=19.906
+                alternatives=564
+                literal_budget=34
+                T = trial.suggest_int("T", 100, 4000, log=True)
                 #s = trial.suggest_float("s", 2.0, 30.0, log=True)
-                #literal_budget = trial.suggest_int("literal_budget", 2, 50)
-                alternatives = trial.suggest_int("number_of_alternatives", 10, 1000, log=True)
+                #literal_budget = trial.suggest_int("literal_budget", 2, 100)
+                #alternatives = trial.suggest_int("number_of_alternatives", 10, 1000, log=True)
 
                 model = MultiClassTsetlinMachine(
                         args.number_of_clauses,
@@ -178,19 +236,73 @@ if args.optuna_search:
                 )
 
                 validation_accuracy = 0.0
-                try:
+                epoch_metrics = []
+                predictions = None
+                try: # For each epoch in the trial
                         for epoch in range(args.epochs):
                                 model.fit(X_train, Y_train)
-                                validation_accuracy = float(100 * (model.predict(X_test) == Y_test).mean())
+                                predictions = model.predict(X_test)
+                                validation_accuracy = float(100 * (predictions == Y_test).mean())
+
+                                # Compute the classification report and confusion matric
+                                report, matrix = calculate_classification_metrics(
+                                        Y_test,
+                                        predictions,
+                                )
+
+                                # Store the metrics for the epoch
+                                epoch_metrics.append({
+                                        "epoch": epoch + 1,
+                                        "validation_accuracy_percent": validation_accuracy,
+                                        "classification_report": report,
+                                        "confusion_matrix": matrix,
+                                })
+
                                 print(f"Trial {trial.number}, epoch {epoch + 1}: validation accuracy = {validation_accuracy:.2f}%")
 
                 finally:
-                        del model
+                        del model # Clear the model
+
+                if predictions is None:
+                        raise RuntimeError("Optuna trial completed without predictions")
+
+                final_metrics = epoch_metrics[-1]
+                trial.set_user_attr(
+                        "classification_report",
+                        final_metrics["classification_report"],
+                )
+                trial.set_user_attr(
+                        "confusion_matrix",
+                        final_metrics["confusion_matrix"],
+                )
+                trial.set_user_attr("append_negated", True)
+                trial.set_user_attr("number_of_copies", args.number_of_copies)
+
+                trial_output = args.metrics_dir / f"optuna_trial_{trial.number:04d}.json"
+                save_metrics(
+                        trial_output,
+                        {
+                                "mode": "optuna",
+                                "trial": trial.number,
+                                "configuration": {
+                                        "T": T,
+                                        "s": s,
+                                        "literal_budget": literal_budget,
+                                        "number_of_alternatives": alternatives,
+                                        "number_of_copies": args.number_of_copies,
+                                        "append_negated": True,
+                                },
+                                "epochs": epoch_metrics,
+                        },
+                )
+                print(f"\nFinal classification metrics for trial {trial.number}")
+                print_classification_metrics(Y_test, predictions)
+                print(f"Stored trial metrics in {trial_output}\n")
                 return validation_accuracy
 
         study = optuna.create_study(
-                study_name="imdb_htm_optimization_alt",
-                storage="sqlite:///imdb_htm_optimization_copy3.db",
+                study_name="imdb_htm_optimization_T",
+                storage=f"sqlite:///imdb_htm_optimization_{args.number_of_copies}.db",
                 load_if_exists=True,
                 direction="maximize",
                 sampler=optuna.samplers.TPESampler(seed=42),
@@ -217,7 +329,7 @@ else:
         )
 
         # Store results (including the rules of the clauses) for each epoch
-        results = {}
+        results = []
 
         print(f"\nAccuracy over {args.epochs} epochs:\n")
         for e in range(args.epochs):
@@ -226,12 +338,45 @@ else:
                 stop_training = time()
 
                 start_testing = time()
-                result = 100*(tm.predict(X_test) == Y_test).mean()
+                predictions = tm.predict(X_test)
+                result = float(100 * (predictions == Y_test).mean())
                 stop_testing = time()
 
+                report, matrix = calculate_classification_metrics(
+                        Y_test,
+                        predictions,
+                )
+                results.append({
+                        "epoch": e + 1,
+                        "accuracy_percent": result,
+                        "training_seconds": stop_training - start_training,
+                        "testing_seconds": stop_testing - start_testing,
+                        "classification_report": report,
+                        "confusion_matrix": matrix,
+                })
+
                 print("#%d Accuracy: %.2f%% Training: %.2fs Testing: %.2fs" % (e+1, result, stop_training-start_training, stop_testing-start_testing))
+                print_classification_metrics(Y_test, predictions)
 
                 # Print hierarchy structure with the names of the selected phrases
                 tm.print_hierarchy(feature_names=selected_phrases)
 
+        run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        normal_output = args.metrics_dir / f"normal_run_{run_timestamp}.json"
+        save_metrics(
+                normal_output,
+                {
+                        "mode": "normal",
+                        "configuration": {
+                                "T": args.T,
+                                "s": args.s,
+                                "literal_budget": args.literal_budget,
+                                "number_of_alternatives": args.number_of_alternatives,
+                                "number_of_copies": args.number_of_copies,
+                                "append_negated": True,
+                        },
+                        "epochs": results,
+                },
+        )
+        print(f"Stored run metrics in {normal_output}")
         print("----------------------------------------------------------------------------------------------")
