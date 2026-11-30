@@ -1,0 +1,893 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795794905.336055  251445 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Downloading dataset...
+Producing bit representation...
+Selecting features...
+[I 2026-11-27 15:55:39,915] A new study created in RDB with name: imdb_htm_optimization_literalbudget
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 0, epoch 1: validation accuracy = 79.18%
+Trial 0, epoch 2: validation accuracy = 83.62%
+Trial 0, epoch 3: validation accuracy = 70.30%
+Trial 0, epoch 4: validation accuracy = 85.68%
+Trial 0, epoch 5: validation accuracy = 85.84%
+Trial 0, epoch 6: validation accuracy = 81.26%
+Trial 0, epoch 7: validation accuracy = 81.42%
+Trial 0, epoch 8: validation accuracy = 86.36%
+Trial 0, epoch 9: validation accuracy = 86.80%
+Trial 0, epoch 10: validation accuracy = 75.46%
+
+Final classification metrics for trial 0
+              precision    recall  f1-score   support
+
+    negative     0.9848    0.5172    0.6782      2500
+    positive     0.6726    0.9920    0.8017      2500
+
+    accuracy                         0.7546      5000
+   macro avg     0.8287    0.7546    0.7399      5000
+weighted avg     0.8287    0.7546    0.7399      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1293      1207
+positive           20      2480
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0000.json
+
+[I 2026-11-27 16:00:12,436] Trial 0 finished with value: 75.46000000000001 and parameters: {'literal_budget': 113}. Best is trial 0 with value: 75.46000000000001.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 1, epoch 1: validation accuracy = 68.20%
+Trial 1, epoch 2: validation accuracy = 71.40%
+Trial 1, epoch 3: validation accuracy = 84.98%
+Trial 1, epoch 4: validation accuracy = 70.84%
+Trial 1, epoch 5: validation accuracy = 83.84%
+Trial 1, epoch 6: validation accuracy = 85.54%
+Trial 1, epoch 7: validation accuracy = 85.30%
+Trial 1, epoch 8: validation accuracy = 79.28%
+Trial 1, epoch 9: validation accuracy = 85.78%
+Trial 1, epoch 10: validation accuracy = 86.34%
+
+Final classification metrics for trial 1
+              precision    recall  f1-score   support
+
+    negative     0.8496    0.8832    0.8661      2500
+    positive     0.8784    0.8436    0.8606      2500
+
+    accuracy                         0.8634      5000
+   macro avg     0.8640    0.8634    0.8633      5000
+weighted avg     0.8640    0.8634    0.8633      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2208       292
+positive          391      2109
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0001.json
+
+[I 2026-11-27 16:04:47,966] Trial 1 finished with value: 86.33999999999999 and parameters: {'literal_budget': 286}. Best is trial 1 with value: 86.33999999999999.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 2, epoch 1: validation accuracy = 74.16%
+Trial 2, epoch 2: validation accuracy = 84.60%
+Trial 2, epoch 3: validation accuracy = 69.14%
+Trial 2, epoch 4: validation accuracy = 85.30%
+Trial 2, epoch 5: validation accuracy = 85.94%
+Trial 2, epoch 6: validation accuracy = 81.60%
+Trial 2, epoch 7: validation accuracy = 68.64%
+Trial 2, epoch 8: validation accuracy = 80.74%
+Trial 2, epoch 9: validation accuracy = 84.26%
+Trial 2, epoch 10: validation accuracy = 87.14%
+
+Final classification metrics for trial 2
+              precision    recall  f1-score   support
+
+    negative     0.9032    0.8320    0.8661      2500
+    positive     0.8443    0.9108    0.8763      2500
+
+    accuracy                         0.8714      5000
+   macro avg     0.8737    0.8714    0.8712      5000
+weighted avg     0.8737    0.8714    0.8712      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2080       420
+positive          223      2277
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0002.json
+
+[I 2026-11-27 16:09:20,668] Trial 2 finished with value: 87.14 and parameters: {'literal_budget': 220}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 3, epoch 1: validation accuracy = 81.54%
+Trial 3, epoch 2: validation accuracy = 63.52%
+Trial 3, epoch 3: validation accuracy = 82.52%
+Trial 3, epoch 4: validation accuracy = 70.38%
+Trial 3, epoch 5: validation accuracy = 85.70%
+Trial 3, epoch 6: validation accuracy = 85.56%
+Trial 3, epoch 7: validation accuracy = 76.58%
+Trial 3, epoch 8: validation accuracy = 85.84%
+Trial 3, epoch 9: validation accuracy = 86.18%
+Trial 3, epoch 10: validation accuracy = 86.60%
+
+Final classification metrics for trial 3
+              precision    recall  f1-score   support
+
+    negative     0.8707    0.8596    0.8651      2500
+    positive     0.8614    0.8724    0.8669      2500
+
+    accuracy                         0.8660      5000
+   macro avg     0.8661    0.8660    0.8660      5000
+weighted avg     0.8661    0.8660    0.8660      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2149       351
+positive          319      2181
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0003.json
+
+[I 2026-11-27 16:13:54,587] Trial 3 finished with value: 86.6 and parameters: {'literal_budget': 180}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 4, epoch 1: validation accuracy = 83.88%
+Trial 4, epoch 2: validation accuracy = 73.14%
+Trial 4, epoch 3: validation accuracy = 73.06%
+Trial 4, epoch 4: validation accuracy = 79.24%
+Trial 4, epoch 5: validation accuracy = 84.12%
+Trial 4, epoch 6: validation accuracy = 74.64%
+Trial 4, epoch 7: validation accuracy = 86.56%
+Trial 4, epoch 8: validation accuracy = 69.34%
+Trial 4, epoch 9: validation accuracy = 78.80%
+Trial 4, epoch 10: validation accuracy = 85.90%
+
+Final classification metrics for trial 4
+              precision    recall  f1-score   support
+
+    negative     0.8834    0.8272    0.8544      2500
+    positive     0.8375    0.8908    0.8633      2500
+
+    accuracy                         0.8590      5000
+   macro avg     0.8605    0.8590    0.8589      5000
+weighted avg     0.8605    0.8590    0.8589      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2068       432
+positive          273      2227
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0004.json
+
+[I 2026-11-27 16:18:26,094] Trial 4 finished with value: 85.9 and parameters: {'literal_budget': 48}. Best is trial 2 with value: 87.14.
+Trial 5, epoch 1: validation accuracy = 68.12%
+Trial 5, epoch 2: validation accuracy = 81.40%
+Trial 5, epoch 3: validation accuracy = 60.56%
+Trial 5, epoch 4: validation accuracy = 72.36%
+Trial 5, epoch 5: validation accuracy = 79.96%
+Trial 5, epoch 6: validation accuracy = 77.04%
+Trial 5, epoch 7: validation accuracy = 82.46%
+Trial 5, epoch 8: validation accuracy = 80.12%
+Trial 5, epoch 9: validation accuracy = 86.66%
+Trial 5, epoch 10: validation accuracy = 82.24%
+
+Final classification metrics for trial 5
+              precision    recall  f1-score   support
+
+    negative     0.9503    0.6804    0.7930      2500
+    positive     0.7511    0.9644    0.8445      2500
+
+    accuracy                         0.8224      5000
+   macro avg     0.8507    0.8224    0.8187      5000
+weighted avg     0.8507    0.8224    0.8187      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1701       799
+positive           89      2411
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0005.json
+
+[I 2026-11-27 16:22:58,704] Trial 5 finished with value: 82.24000000000001 and parameters: {'literal_budget': 48}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 6, epoch 1: validation accuracy = 70.32%
+Trial 6, epoch 2: validation accuracy = 54.98%
+Trial 6, epoch 3: validation accuracy = 67.78%
+Trial 6, epoch 4: validation accuracy = 83.98%
+Trial 6, epoch 5: validation accuracy = 71.34%
+Trial 6, epoch 6: validation accuracy = 86.30%
+Trial 6, epoch 7: validation accuracy = 86.42%
+Trial 6, epoch 8: validation accuracy = 81.62%
+Trial 6, epoch 9: validation accuracy = 80.74%
+Trial 6, epoch 10: validation accuracy = 82.22%
+
+Final classification metrics for trial 6
+              precision    recall  f1-score   support
+
+    negative     0.7542    0.9560    0.8432      2500
+    positive     0.9399    0.6884    0.7947      2500
+
+    accuracy                         0.8222      5000
+   macro avg     0.8471    0.8222    0.8190      5000
+weighted avg     0.8471    0.8222    0.8190      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2390       110
+positive          779      1721
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0006.json
+
+[I 2026-11-27 16:27:31,058] Trial 6 finished with value: 82.22 and parameters: {'literal_budget': 19}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 7, epoch 1: validation accuracy = 67.74%
+Trial 7, epoch 2: validation accuracy = 83.42%
+Trial 7, epoch 3: validation accuracy = 73.62%
+Trial 7, epoch 4: validation accuracy = 70.70%
+Trial 7, epoch 5: validation accuracy = 82.96%
+Trial 7, epoch 6: validation accuracy = 86.10%
+Trial 7, epoch 7: validation accuracy = 84.50%
+Trial 7, epoch 8: validation accuracy = 86.32%
+Trial 7, epoch 9: validation accuracy = 82.88%
+Trial 7, epoch 10: validation accuracy = 62.88%
+
+Final classification metrics for trial 7
+              precision    recall  f1-score   support
+
+    negative     0.5741    0.9976    0.7288      2500
+    positive     0.9909    0.2600    0.4119      2500
+
+    accuracy                         0.6288      5000
+   macro avg     0.7825    0.6288    0.5704      5000
+weighted avg     0.7825    0.6288    0.5704      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2494         6
+positive         1850       650
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0007.json
+
+[I 2026-11-27 16:32:06,417] Trial 7 finished with value: 62.88 and parameters: {'literal_budget': 260}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 8, epoch 1: validation accuracy = 68.52%
+Trial 8, epoch 2: validation accuracy = 58.96%
+Trial 8, epoch 3: validation accuracy = 81.20%
+Trial 8, epoch 4: validation accuracy = 70.52%
+Trial 8, epoch 5: validation accuracy = 86.18%
+Trial 8, epoch 6: validation accuracy = 73.88%
+Trial 8, epoch 7: validation accuracy = 86.52%
+Trial 8, epoch 8: validation accuracy = 87.02%
+Trial 8, epoch 9: validation accuracy = 77.26%
+Trial 8, epoch 10: validation accuracy = 81.86%
+
+Final classification metrics for trial 8
+              precision    recall  f1-score   support
+
+    negative     0.9549    0.6688    0.7866      2500
+    positive     0.7452    0.9684    0.8422      2500
+
+    accuracy                         0.8186      5000
+   macro avg     0.8500    0.8186    0.8144      5000
+weighted avg     0.8500    0.8186    0.8144      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1672       828
+positive           79      2421
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0008.json
+
+[I 2026-11-27 16:36:42,676] Trial 8 finished with value: 81.86 and parameters: {'literal_budget': 181}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 9, epoch 1: validation accuracy = 53.26%
+Trial 9, epoch 2: validation accuracy = 73.72%
+Trial 9, epoch 3: validation accuracy = 86.02%
+Trial 9, epoch 4: validation accuracy = 80.92%
+Trial 9, epoch 5: validation accuracy = 80.38%
+Trial 9, epoch 6: validation accuracy = 85.76%
+Trial 9, epoch 7: validation accuracy = 84.50%
+Trial 9, epoch 8: validation accuracy = 85.82%
+Trial 9, epoch 9: validation accuracy = 77.90%
+Trial 9, epoch 10: validation accuracy = 82.34%
+
+Final classification metrics for trial 9
+              precision    recall  f1-score   support
+
+    negative     0.7551    0.9572    0.8442      2500
+    positive     0.9416    0.6896    0.7961      2500
+
+    accuracy                         0.8234      5000
+   macro avg     0.8483    0.8234    0.8202      5000
+weighted avg     0.8483    0.8234    0.8202      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2393       107
+positive          776      1724
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0009.json
+
+[I 2026-11-27 16:41:17,238] Trial 9 finished with value: 82.34 and parameters: {'literal_budget': 213}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 10, epoch 1: validation accuracy = 78.16%
+Trial 10, epoch 2: validation accuracy = 62.02%
+Trial 10, epoch 3: validation accuracy = 62.84%
+Trial 10, epoch 4: validation accuracy = 64.92%
+Trial 10, epoch 5: validation accuracy = 77.00%
+Trial 10, epoch 6: validation accuracy = 85.78%
+Trial 10, epoch 7: validation accuracy = 85.34%
+Trial 10, epoch 8: validation accuracy = 86.10%
+Trial 10, epoch 9: validation accuracy = 82.18%
+Trial 10, epoch 10: validation accuracy = 85.50%
+
+Final classification metrics for trial 10
+              precision    recall  f1-score   support
+
+    negative     0.8085    0.9304    0.8652      2500
+    positive     0.9180    0.7796    0.8432      2500
+
+    accuracy                         0.8550      5000
+   macro avg     0.8633    0.8550    0.8542      5000
+weighted avg     0.8633    0.8550    0.8542      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2326       174
+positive          551      1949
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0010.json
+
+[I 2026-11-27 16:45:49,982] Trial 10 finished with value: 85.5 and parameters: {'literal_budget': 112}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 11, epoch 1: validation accuracy = 65.44%
+Trial 11, epoch 2: validation accuracy = 60.26%
+Trial 11, epoch 3: validation accuracy = 83.78%
+Trial 11, epoch 4: validation accuracy = 84.06%
+Trial 11, epoch 5: validation accuracy = 75.06%
+Trial 11, epoch 6: validation accuracy = 73.02%
+Trial 11, epoch 7: validation accuracy = 82.68%
+Trial 11, epoch 8: validation accuracy = 80.64%
+Trial 11, epoch 9: validation accuracy = 62.80%
+Trial 11, epoch 10: validation accuracy = 79.36%
+
+Final classification metrics for trial 11
+              precision    recall  f1-score   support
+
+    negative     0.7174    0.9688    0.8244      2500
+    positive     0.9520    0.6184    0.7498      2500
+
+    accuracy                         0.7936      5000
+   macro avg     0.8347    0.7936    0.7871      5000
+weighted avg     0.8347    0.7936    0.7871      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2422        78
+positive          954      1546
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0011.json
+
+[I 2026-11-27 16:50:23,687] Trial 11 finished with value: 79.36 and parameters: {'literal_budget': 178}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 12, epoch 1: validation accuracy = 67.90%
+Trial 12, epoch 2: validation accuracy = 74.36%
+Trial 12, epoch 3: validation accuracy = 81.88%
+Trial 12, epoch 4: validation accuracy = 61.40%
+Trial 12, epoch 5: validation accuracy = 84.42%
+Trial 12, epoch 6: validation accuracy = 66.66%
+Trial 12, epoch 7: validation accuracy = 82.26%
+Trial 12, epoch 8: validation accuracy = 82.42%
+Trial 12, epoch 9: validation accuracy = 86.10%
+Trial 12, epoch 10: validation accuracy = 86.22%
+
+Final classification metrics for trial 12
+              precision    recall  f1-score   support
+
+    negative     0.8753    0.8448    0.8598      2500
+    positive     0.8500    0.8796    0.8646      2500
+
+    accuracy                         0.8622      5000
+   macro avg     0.8626    0.8622    0.8622      5000
+weighted avg     0.8626    0.8622    0.8622      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2112       388
+positive          301      2199
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0012.json
+
+[I 2026-11-27 16:54:57,507] Trial 12 finished with value: 86.22 and parameters: {'literal_budget': 234}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 13, epoch 1: validation accuracy = 67.92%
+Trial 13, epoch 2: validation accuracy = 82.48%
+Trial 13, epoch 3: validation accuracy = 82.98%
+Trial 13, epoch 4: validation accuracy = 82.04%
+Trial 13, epoch 5: validation accuracy = 85.98%
+Trial 13, epoch 6: validation accuracy = 86.38%
+Trial 13, epoch 7: validation accuracy = 77.26%
+Trial 13, epoch 8: validation accuracy = 84.68%
+Trial 13, epoch 9: validation accuracy = 78.20%
+Trial 13, epoch 10: validation accuracy = 84.56%
+
+Final classification metrics for trial 13
+              precision    recall  f1-score   support
+
+    negative     0.8010    0.9196    0.8562      2500
+    positive     0.9056    0.7716    0.8333      2500
+
+    accuracy                         0.8456      5000
+   macro avg     0.8533    0.8456    0.8447      5000
+weighted avg     0.8533    0.8456    0.8447      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2299       201
+positive          571      1929
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0013.json
+
+[I 2026-11-27 16:59:30,083] Trial 13 finished with value: 84.56 and parameters: {'literal_budget': 143}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 14, epoch 1: validation accuracy = 76.60%
+Trial 14, epoch 2: validation accuracy = 84.56%
+Trial 14, epoch 3: validation accuracy = 85.04%
+Trial 14, epoch 4: validation accuracy = 82.78%
+Trial 14, epoch 5: validation accuracy = 86.74%
+Trial 14, epoch 6: validation accuracy = 85.98%
+Trial 14, epoch 7: validation accuracy = 86.26%
+Trial 14, epoch 8: validation accuracy = 86.58%
+Trial 14, epoch 9: validation accuracy = 81.70%
+Trial 14, epoch 10: validation accuracy = 71.06%
+
+Final classification metrics for trial 14
+              precision    recall  f1-score   support
+
+    negative     0.9844    0.4280    0.5966      2500
+    positive     0.6346    0.9932    0.7744      2500
+
+    accuracy                         0.7106      5000
+   macro avg     0.8095    0.7106    0.6855      5000
+weighted avg     0.8095    0.7106    0.6855      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1070      1430
+positive           17      2483
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0014.json
+
+[I 2026-11-27 17:04:04,145] Trial 14 finished with value: 71.06 and parameters: {'literal_budget': 202}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 15, epoch 1: validation accuracy = 80.80%
+Trial 15, epoch 2: validation accuracy = 85.18%
+Trial 15, epoch 3: validation accuracy = 84.18%
+Trial 15, epoch 4: validation accuracy = 84.32%
+Trial 15, epoch 5: validation accuracy = 86.24%
+Trial 15, epoch 6: validation accuracy = 78.62%
+Trial 15, epoch 7: validation accuracy = 68.28%
+Trial 15, epoch 8: validation accuracy = 79.22%
+Trial 15, epoch 9: validation accuracy = 79.16%
+Trial 15, epoch 10: validation accuracy = 80.78%
+
+Final classification metrics for trial 15
+              precision    recall  f1-score   support
+
+    negative     0.9594    0.6428    0.7698      2500
+    positive     0.7314    0.9728    0.8350      2500
+
+    accuracy                         0.8078      5000
+   macro avg     0.8454    0.8078    0.8024      5000
+weighted avg     0.8454    0.8078    0.8024      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1607       893
+positive           68      2432
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0015.json
+
+[I 2026-11-27 17:08:36,470] Trial 15 finished with value: 80.78 and parameters: {'literal_budget': 153}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 16, epoch 1: validation accuracy = 55.54%
+Trial 16, epoch 2: validation accuracy = 54.84%
+Trial 16, epoch 3: validation accuracy = 83.06%
+Trial 16, epoch 4: validation accuracy = 77.44%
+Trial 16, epoch 5: validation accuracy = 80.84%
+Trial 16, epoch 6: validation accuracy = 86.06%
+Trial 16, epoch 7: validation accuracy = 80.06%
+Trial 16, epoch 8: validation accuracy = 83.50%
+Trial 16, epoch 9: validation accuracy = 79.52%
+Trial 16, epoch 10: validation accuracy = 86.24%
+
+Final classification metrics for trial 16
+              precision    recall  f1-score   support
+
+    negative     0.8341    0.9048    0.8680      2500
+    positive     0.8960    0.8200    0.8563      2500
+
+    accuracy                         0.8624      5000
+   macro avg     0.8650    0.8624    0.8622      5000
+weighted avg     0.8650    0.8624    0.8622      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2262       238
+positive          450      2050
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0016.json
+
+[I 2026-11-27 17:13:10,047] Trial 16 finished with value: 86.24000000000001 and parameters: {'literal_budget': 249}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 17, epoch 1: validation accuracy = 62.14%
+Trial 17, epoch 2: validation accuracy = 65.42%
+Trial 17, epoch 3: validation accuracy = 66.00%
+Trial 17, epoch 4: validation accuracy = 76.74%
+Trial 17, epoch 5: validation accuracy = 86.04%
+Trial 17, epoch 6: validation accuracy = 66.98%
+Trial 17, epoch 7: validation accuracy = 68.38%
+Trial 17, epoch 8: validation accuracy = 81.42%
+Trial 17, epoch 9: validation accuracy = 71.00%
+Trial 17, epoch 10: validation accuracy = 72.50%
+
+Final classification metrics for trial 17
+              precision    recall  f1-score   support
+
+    negative     0.9828    0.4580    0.6248      2500
+    positive     0.6467    0.9920    0.7830      2500
+
+    accuracy                         0.7250      5000
+   macro avg     0.8148    0.7250    0.7039      5000
+weighted avg     0.8148    0.7250    0.7039      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1145      1355
+positive           20      2480
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0017.json
+
+[I 2026-11-27 17:17:45,846] Trial 17 finished with value: 72.5 and parameters: {'literal_budget': 290}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 18, epoch 1: validation accuracy = 82.68%
+Trial 18, epoch 2: validation accuracy = 82.38%
+Trial 18, epoch 3: validation accuracy = 79.86%
+Trial 18, epoch 4: validation accuracy = 85.62%
+Trial 18, epoch 5: validation accuracy = 82.56%
+Trial 18, epoch 6: validation accuracy = 76.60%
+Trial 18, epoch 7: validation accuracy = 83.60%
+Trial 18, epoch 8: validation accuracy = 81.38%
+Trial 18, epoch 9: validation accuracy = 75.92%
+Trial 18, epoch 10: validation accuracy = 79.42%
+
+Final classification metrics for trial 18
+              precision    recall  f1-score   support
+
+    negative     0.9617    0.6128    0.7486      2500
+    positive     0.7159    0.9756    0.8258      2500
+
+    accuracy                         0.7942      5000
+   macro avg     0.8388    0.7942    0.7872      5000
+weighted avg     0.8388    0.7942    0.7872      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1532       968
+positive           61      2439
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0018.json
+
+[I 2026-11-27 17:22:16,548] Trial 18 finished with value: 79.42 and parameters: {'literal_budget': 102}. Best is trial 2 with value: 87.14.
+Trial 19, epoch 1: validation accuracy = 71.94%
+Trial 19, epoch 2: validation accuracy = 75.82%
+Trial 19, epoch 3: validation accuracy = 78.12%
+Trial 19, epoch 4: validation accuracy = 76.60%
+Trial 19, epoch 5: validation accuracy = 80.02%
+Trial 19, epoch 6: validation accuracy = 73.60%
+Trial 19, epoch 7: validation accuracy = 86.08%
+Trial 19, epoch 8: validation accuracy = 84.86%
+Trial 19, epoch 9: validation accuracy = 84.20%
+Trial 19, epoch 10: validation accuracy = 84.30%
+
+Final classification metrics for trial 19
+              precision    recall  f1-score   support
+
+    negative     0.9382    0.7344    0.8239      2500
+    positive     0.7818    0.9516    0.8584      2500
+
+    accuracy                         0.8430      5000
+   macro avg     0.8600    0.8430    0.8411      5000
+weighted avg     0.8600    0.8430    0.8411      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1836       664
+positive          121      2379
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0019.json
+
+[I 2026-11-27 17:26:49,784] Trial 19 finished with value: 84.3 and parameters: {'literal_budget': 220}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 20, epoch 1: validation accuracy = 72.00%
+Trial 20, epoch 2: validation accuracy = 84.46%
+Trial 20, epoch 3: validation accuracy = 84.14%
+Trial 20, epoch 4: validation accuracy = 84.92%
+Trial 20, epoch 5: validation accuracy = 82.66%
+Trial 20, epoch 6: validation accuracy = 79.92%
+Trial 20, epoch 7: validation accuracy = 78.48%
+Trial 20, epoch 8: validation accuracy = 81.52%
+Trial 20, epoch 9: validation accuracy = 73.98%
+Trial 20, epoch 10: validation accuracy = 78.04%
+
+Final classification metrics for trial 20
+              precision    recall  f1-score   support
+
+    negative     0.7019    0.9748    0.8161      2500
+    positive     0.9588    0.5860    0.7274      2500
+
+    accuracy                         0.7804      5000
+   macro avg     0.8303    0.7804    0.7718      5000
+weighted avg     0.8303    0.7804    0.7718      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2437        63
+positive         1035      1465
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0020.json
+
+[I 2026-11-27 17:31:21,826] Trial 20 finished with value: 78.03999999999999 and parameters: {'literal_budget': 170}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 21, epoch 1: validation accuracy = 75.46%
+Trial 21, epoch 2: validation accuracy = 67.84%
+Trial 21, epoch 3: validation accuracy = 84.80%
+Trial 21, epoch 4: validation accuracy = 72.78%
+Trial 21, epoch 5: validation accuracy = 73.62%
+Trial 21, epoch 6: validation accuracy = 75.02%
+Trial 21, epoch 7: validation accuracy = 81.68%
+Trial 21, epoch 8: validation accuracy = 77.88%
+Trial 21, epoch 9: validation accuracy = 73.04%
+Trial 21, epoch 10: validation accuracy = 76.86%
+
+Final classification metrics for trial 21
+              precision    recall  f1-score   support
+
+    negative     0.9732    0.5524    0.7048      2500
+    positive     0.6875    0.9848    0.8097      2500
+
+    accuracy                         0.7686      5000
+   macro avg     0.8304    0.7686    0.7573      5000
+weighted avg     0.8304    0.7686    0.7573      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         1381      1119
+positive           38      2462
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0021.json
+
+[I 2026-11-27 17:35:57,352] Trial 21 finished with value: 76.86 and parameters: {'literal_budget': 284}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 22, epoch 1: validation accuracy = 81.94%
+Trial 22, epoch 2: validation accuracy = 75.00%
+Trial 22, epoch 3: validation accuracy = 75.48%
+Trial 22, epoch 4: validation accuracy = 77.28%
+Trial 22, epoch 5: validation accuracy = 86.14%
+Trial 22, epoch 6: validation accuracy = 86.08%
+Trial 22, epoch 7: validation accuracy = 81.90%
+Trial 22, epoch 8: validation accuracy = 84.28%
+Trial 22, epoch 9: validation accuracy = 86.40%
+Trial 22, epoch 10: validation accuracy = 86.68%
+
+Final classification metrics for trial 22
+              precision    recall  f1-score   support
+
+    negative     0.8599    0.8764    0.8681      2500
+    positive     0.8740    0.8572    0.8655      2500
+
+    accuracy                         0.8668      5000
+   macro avg     0.8669    0.8668    0.8668      5000
+weighted avg     0.8669    0.8668    0.8668      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2191       309
+positive          357      2143
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0022.json
+
+[I 2026-11-27 17:40:31,508] Trial 22 finished with value: 86.68 and parameters: {'literal_budget': 264}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 23, epoch 1: validation accuracy = 74.82%
+Trial 23, epoch 2: validation accuracy = 82.74%
+Trial 23, epoch 3: validation accuracy = 66.64%
+Trial 23, epoch 4: validation accuracy = 71.04%
+Trial 23, epoch 5: validation accuracy = 85.80%
+Trial 23, epoch 6: validation accuracy = 86.08%
+Trial 23, epoch 7: validation accuracy = 74.04%
+Trial 23, epoch 8: validation accuracy = 75.18%
+Trial 23, epoch 9: validation accuracy = 83.46%
+Trial 23, epoch 10: validation accuracy = 87.00%
+
+Final classification metrics for trial 23
+              precision    recall  f1-score   support
+
+    negative     0.8541    0.8924    0.8728      2500
+    positive     0.8874    0.8476    0.8670      2500
+
+    accuracy                         0.8700      5000
+   macro avg     0.8707    0.8700    0.8699      5000
+weighted avg     0.8707    0.8700    0.8699      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2231       269
+positive          381      2119
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0023.json
+
+[I 2026-11-27 17:45:06,151] Trial 23 finished with value: 87.0 and parameters: {'literal_budget': 248}. Best is trial 2 with value: 87.14.
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:161: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_update = SourceModule(parameters + kernels.code_header + kernels.code_update, no_extern_c=True)
+/home/coder/ict_project/PyHierarchicalTsetlinMachineCUDA/PyHierarchicalTsetlinMachineCUDA/tm.py:203: UserWarning: The CUDA compiler succeeded, but said the following:
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+
+  mod_clauses = SourceModule(parameters + kernels.code_clauses, no_extern_c=True)
+Trial 24, epoch 1: validation accuracy = 82.58%
+Trial 24, epoch 2: validation accuracy = 83.50%
+Trial 24, epoch 3: validation accuracy = 77.84%
+Trial 24, epoch 4: validation accuracy = 80.14%
+Trial 24, epoch 5: validation accuracy = 84.84%
+Trial 24, epoch 6: validation accuracy = 82.70%
+Trial 24, epoch 7: validation accuracy = 85.54%
+Trial 24, epoch 8: validation accuracy = 80.46%
+Trial 24, epoch 9: validation accuracy = 85.92%
+Trial 24, epoch 10: validation accuracy = 80.94%
+
+Final classification metrics for trial 24
+              precision    recall  f1-score   support
+
+    negative     0.7358    0.9656    0.8351      2500
+    positive     0.9500    0.6532    0.7741      2500
+
+    accuracy                         0.8094      5000
+   macro avg     0.8429    0.8094    0.8046      5000
+weighted avg     0.8429    0.8094    0.8046      5000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative         2414        86
+positive          867      1633
+Stored trial metrics in classification_metrics/copy3_literalbudget_v2/optuna_trial_0024.json
+
+[I 2026-11-27 17:49:42,943] Trial 24 finished with value: 80.94 and parameters: {'literal_budget': 256}. Best is trial 2 with value: 87.14.
+Best validation accuracy: 87.14
+Best parameters: {'literal_budget': 220}

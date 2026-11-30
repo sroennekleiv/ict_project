@@ -4,6 +4,9 @@ from datetime import datetime
 import json
 from pathlib import Path
 
+from contextlib import redirect_stdout
+from io import StringIO
+
 import keras
 import optuna
 
@@ -25,12 +28,12 @@ def default_args(**kwargs):
         parser.add_argument("--epochs", default=10, type=int)
         parser.add_argument("--number-of-clauses", default=2, type=int)
         parser.add_argument("--number-of-examples", default=10000, type=int) # Number of training and testing examples
-        parser.add_argument("--T", default=127, type=int)
-        parser.add_argument("--s", default=21.94, type=float)
-        parser.add_argument("--literal-budget", default=34, type=int) # Number of literals in the first layer of the hierarchy
+        parser.add_argument("--T", default=2275, type=int)
+        parser.add_argument("--s", default=29.026, type=float)
+        parser.add_argument("--literal-budget", default=220, type=int) # Number of literals in the first layer of the hierarchy
         parser.add_argument("--number-of-alternatives", default=236, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
-        parser.add_argument("--number_of_copies", default=1, type=int) # Synonym grupper
+        parser.add_argument("--number_of_copies", default=3, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
         parser.add_argument("--optuna-search", action="store_true")
         parser.add_argument("--trials", default=25, type=int)
@@ -211,14 +214,14 @@ X_test = SKB.transform(X_test)
 
 if args.optuna_search:
         def objective(trial):
-                #Best parameters: {'T': 138, 's': 19.90672706910769, 'literal_budget': 34, 'number_of_alternatives': 564}
-                T=138
-                s=19.906
-                alternatives=564
-                literal_budget=34
+                #Best parameters: {'T': 2275, 's': 29.02678263015862, 'literal_budget': 92, 'number_of_alternatives': 313}
+                #T=2275
+                s=29.026
+                alternatives=313
+                literal_budget=92
                 T = trial.suggest_int("T", 100, 4000, log=True)
                 #s = trial.suggest_float("s", 2.0, 30.0, log=True)
-                #literal_budget = trial.suggest_int("literal_budget", 2, 100)
+                #literal_budget = trial.suggest_int("literal_budget", 2, 300)
                 #alternatives = trial.suggest_int("number_of_alternatives", 10, 1000, log=True)
 
                 model = MultiClassTsetlinMachine(
@@ -330,6 +333,9 @@ else:
 
         # Store results (including the rules of the clauses) for each epoch
         results = []
+        best_accuracy = float("-inf")
+        best_epoch = None
+        best_hierarchy = ""
 
         print(f"\nAccuracy over {args.epochs} epochs:\n")
         for e in range(args.epochs):
@@ -359,24 +365,33 @@ else:
                 print_classification_metrics(Y_test, predictions)
 
                 # Print hierarchy structure with the names of the selected phrases
-                tm.print_hierarchy(feature_names=selected_phrases)
+                if result > best_accuracy:
+                        best_accuracy = result
+                        best_epoch = e + 1
+                        with redirect_stdout(StringIO()) as output:
+                                tm.print_hierarchy(feature_names=selected_phrases)
+                        best_hierarchy = output.getvalue()
 
-        run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        normal_output = args.metrics_dir / f"normal_run_{run_timestamp}.json"
-        save_metrics(
-                normal_output,
-                {
-                        "mode": "normal",
-                        "configuration": {
-                                "T": args.T,
-                                "s": args.s,
-                                "literal_budget": args.literal_budget,
-                                "number_of_alternatives": args.number_of_alternatives,
-                                "number_of_copies": args.number_of_copies,
-                                "append_negated": True,
-                        },
-                        "epochs": results,
-                },
-        )
-        print(f"Stored run metrics in {normal_output}")
+        print(f"\nBeste epoch: {best_epoch} ({best_accuracy:.2f}% accuracy)")
+        print(best_hierarchy, end="")
+
+        #run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        #normal_output = args.metrics_dir / f"normal_run_{run_timestamp}.json"
+        
+        #save_metrics(
+        #        normal_output,
+        #        {
+        #               "mode": "normal",
+        #                "configuration": {
+        #                        "T": args.T,
+        #                        "s": args.s,
+        #                        "literal_budget": args.literal_budget,
+        #                        "number_of_alternatives": args.number_of_alternatives,
+        #                        "number_of_copies": args.number_of_copies,
+        #                        "append_negated": True,
+        #                },
+        #                "epochs": results,
+        #        },
+        #)
+        #print(f"Stored run metrics in {normal_output}")
         print("----------------------------------------------------------------------------------------------")

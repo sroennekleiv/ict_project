@@ -1,0 +1,424 @@
+{
+  "mode": "optuna",
+  "trial": 8,
+  "configuration": {
+    "T": 2275,
+    "s": 29.026,
+    "literal_budget": 181,
+    "number_of_alternatives": 313,
+    "number_of_copies": 3,
+    "append_negated": true
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "validation_accuracy_percent": 68.52000000000001,
+      "classification_report": {
+        "negative": {
+          "precision": 0.979296066252588,
+          "recall": 0.3784,
+          "f1-score": 0.5458742065781881,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.6147744174516608,
+          "recall": 0.992,
+          "f1-score": 0.7591062136516682,
+          "support": 2500.0
+        },
+        "accuracy": 0.6852,
+        "macro avg": {
+          "precision": 0.7970352418521245,
+          "recall": 0.6852,
+          "f1-score": 0.6524902101149281,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.7970352418521245,
+          "recall": 0.6852,
+          "f1-score": 0.6524902101149281,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          946,
+          1554
+        ],
+        [
+          20,
+          2480
+        ]
+      ]
+    },
+    {
+      "epoch": 2,
+      "validation_accuracy_percent": 58.96,
+      "classification_report": {
+        "negative": {
+          "precision": 0.5492524186455585,
+          "recall": 0.9992,
+          "f1-score": 0.7088535754824064,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.995575221238938,
+          "recall": 0.18,
+          "f1-score": 0.3048780487804878,
+          "support": 2500.0
+        },
+        "accuracy": 0.5896,
+        "macro avg": {
+          "precision": 0.7724138199422483,
+          "recall": 0.5896,
+          "f1-score": 0.5068658121314471,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.7724138199422483,
+          "recall": 0.5896,
+          "f1-score": 0.5068658121314471,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2498,
+          2
+        ],
+        [
+          2050,
+          450
+        ]
+      ]
+    },
+    {
+      "epoch": 3,
+      "validation_accuracy_percent": 81.2,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9357541899441341,
+          "recall": 0.67,
+          "f1-score": 0.7808857808857809,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.7429906542056075,
+          "recall": 0.954,
+          "f1-score": 0.8353765323992994,
+          "support": 2500.0
+        },
+        "accuracy": 0.812,
+        "macro avg": {
+          "precision": 0.8393724220748708,
+          "recall": 0.812,
+          "f1-score": 0.8081311566425402,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8393724220748707,
+          "recall": 0.812,
+          "f1-score": 0.8081311566425402,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1675,
+          825
+        ],
+        [
+          115,
+          2385
+        ]
+      ]
+    },
+    {
+      "epoch": 4,
+      "validation_accuracy_percent": 70.52000000000001,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9857954545454546,
+          "recall": 0.4164,
+          "f1-score": 0.5854893138357705,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.6300709939148073,
+          "recall": 0.994,
+          "f1-score": 0.771260086902545,
+          "support": 2500.0
+        },
+        "accuracy": 0.7052,
+        "macro avg": {
+          "precision": 0.8079332242301309,
+          "recall": 0.7052,
+          "f1-score": 0.6783747003691578,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8079332242301309,
+          "recall": 0.7052,
+          "f1-score": 0.6783747003691578,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1041,
+          1459
+        ],
+        [
+          15,
+          2485
+        ]
+      ]
+    },
+    {
+      "epoch": 5,
+      "validation_accuracy_percent": 86.18,
+      "classification_report": {
+        "negative": {
+          "precision": 0.8466845534687619,
+          "recall": 0.8836,
+          "f1-score": 0.8647484830690938,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.8782936010037641,
+          "recall": 0.84,
+          "f1-score": 0.8587200981394398,
+          "support": 2500.0
+        },
+        "accuracy": 0.8618,
+        "macro avg": {
+          "precision": 0.862489077236263,
+          "recall": 0.8618,
+          "f1-score": 0.8617342906042669,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8624890772362631,
+          "recall": 0.8618,
+          "f1-score": 0.8617342906042668,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2209,
+          291
+        ],
+        [
+          400,
+          2100
+        ]
+      ]
+    },
+    {
+      "epoch": 6,
+      "validation_accuracy_percent": 73.88,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9768370607028753,
+          "recall": 0.4892,
+          "f1-score": 0.6519189765458422,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.6592849519743863,
+          "recall": 0.9884,
+          "f1-score": 0.7909731113956466,
+          "support": 2500.0
+        },
+        "accuracy": 0.7388,
+        "macro avg": {
+          "precision": 0.8180610063386309,
+          "recall": 0.7388,
+          "f1-score": 0.7214460439707444,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8180610063386308,
+          "recall": 0.7388,
+          "f1-score": 0.7214460439707444,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1223,
+          1277
+        ],
+        [
+          29,
+          2471
+        ]
+      ]
+    },
+    {
+      "epoch": 7,
+      "validation_accuracy_percent": 86.52,
+      "classification_report": {
+        "negative": {
+          "precision": 0.871440195280716,
+          "recall": 0.8568,
+          "f1-score": 0.864058087938685,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.8591660110149488,
+          "recall": 0.8736,
+          "f1-score": 0.8663228877429592,
+          "support": 2500.0
+        },
+        "accuracy": 0.8652,
+        "macro avg": {
+          "precision": 0.8653031031478324,
+          "recall": 0.8652,
+          "f1-score": 0.8651904878408221,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8653031031478323,
+          "recall": 0.8652,
+          "f1-score": 0.8651904878408221,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2142,
+          358
+        ],
+        [
+          316,
+          2184
+        ]
+      ]
+    },
+    {
+      "epoch": 8,
+      "validation_accuracy_percent": 87.02,
+      "classification_report": {
+        "negative": {
+          "precision": 0.8813349814585909,
+          "recall": 0.8556,
+          "f1-score": 0.8682768418916176,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.8596968519238243,
+          "recall": 0.8848,
+          "f1-score": 0.8720678099743742,
+          "support": 2500.0
+        },
+        "accuracy": 0.8702,
+        "macro avg": {
+          "precision": 0.8705159166912075,
+          "recall": 0.8702000000000001,
+          "f1-score": 0.8701723259329959,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8705159166912075,
+          "recall": 0.8702,
+          "f1-score": 0.870172325932996,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2139,
+          361
+        ],
+        [
+          288,
+          2212
+        ]
+      ]
+    },
+    {
+      "epoch": 9,
+      "validation_accuracy_percent": 77.25999999999999,
+      "classification_report": {
+        "negative": {
+          "precision": 0.6918097382493668,
+          "recall": 0.9832,
+          "f1-score": 0.8121592598711382,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.9709744298548721,
+          "recall": 0.562,
+          "f1-score": 0.711933113757284,
+          "support": 2500.0
+        },
+        "accuracy": 0.7726,
+        "macro avg": {
+          "precision": 0.8313920840521194,
+          "recall": 0.7726,
+          "f1-score": 0.7620461868142111,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8313920840521194,
+          "recall": 0.7726,
+          "f1-score": 0.7620461868142111,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          2458,
+          42
+        ],
+        [
+          1095,
+          1405
+        ]
+      ]
+    },
+    {
+      "epoch": 10,
+      "validation_accuracy_percent": 81.86,
+      "classification_report": {
+        "negative": {
+          "precision": 0.9548829240434038,
+          "recall": 0.6688,
+          "f1-score": 0.7866384380145848,
+          "support": 2500.0
+        },
+        "positive": {
+          "precision": 0.7451523545706371,
+          "recall": 0.9684,
+          "f1-score": 0.8422334319012003,
+          "support": 2500.0
+        },
+        "accuracy": 0.8186,
+        "macro avg": {
+          "precision": 0.8500176393070205,
+          "recall": 0.8186,
+          "f1-score": 0.8144359349578925,
+          "support": 5000.0
+        },
+        "weighted avg": {
+          "precision": 0.8500176393070203,
+          "recall": 0.8186,
+          "f1-score": 0.8144359349578926,
+          "support": 5000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1672,
+          828
+        ],
+        [
+          79,
+          2421
+        ]
+      ]
+    }
+  ]
+}

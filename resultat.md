@@ -7,6 +7,11 @@ python -u ImdbHTM.py \
   --metrics-dir classification_metrics/copy2 \
   2>&1 | tee -a optuna_copy2.log
 
+python -u ImdbHTM.py \
+--epochs 10 \
+--metrics-dir classification_metrics/copy2 \
+2>&1 | tee -a optuna_copy2.log
+
 ## Datagrunnlag
 
 Analysen omfatter seks Optuna-databaser og de relevante loggfilene for Copy 1 og Copy 2, med og uten negasjon. Databasene inneholder til sammen 507 fullførte forsøk, to mislykkede forsøk og ett forsøk som fortsatt står som `RUNNING`.
