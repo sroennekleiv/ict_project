@@ -1,8 +1,10 @@
-"""Plot the Copy 2 single-parameter refinement results."""
+"""Plot HTM joint searches and single-parameter refinements."""
 
 from __future__ import annotations
 
+import argparse
 import ast
+from itertools import accumulate
 from pathlib import Path
 import re
 
@@ -10,10 +12,14 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import LogLocator, NullLocator, ScalarFormatter
+from matplotlib.ticker import LogLocator, MaxNLocator, NullLocator, ScalarFormatter
 
 
 ROOT = Path(__file__).resolve().parent
+JOINT_LOGS = {
+    1: Path("copies_1/v2/optuna_copy1_v2.log"),
+    3: Path("copies_3/v2/optuna_copy3.log"),
+}
 
 TRIAL_PATTERN = re.compile(
     r"Trial (?P<trial>\d+) finished with value: (?P<accuracy>\S+) "
@@ -26,64 +32,61 @@ SEARCHES = (
         "label": r"Voting threshold $T$",
         "scale": "log",
         "color": "#087F8C",
-        "log": "optuna_copy1_T.log",
+        "log_suffix": "T",
     },
     {
         "parameter": "s",
         "label": r"Specificity $s$",
         "scale": "log",
         "color": "#8055A2",
-        "log": "optuna_copy1_s.log",
+        "log_suffix": "s",
     },
     {
         "parameter": "literal_budget",
         "label": "Literal budget",
         "scale": "linear",
         "color": "#A36114",
-        "log": "optuna_copy1_literalbudget.log",
+        "log_suffix": "literalbudget",
     },
     {
         "parameter": "number_of_alternatives",
         "label": "OR alternatives",
         "scale": "log",
         "color": "#AC4E63",
-        "log": "optuna_copy1_alt.log",
+        "log_suffix": "alt",
     },
 )
 
 
-def read_single_parameter_trials(
-    log_path: Path,
-    parameter: str,
-) -> list[dict]:
-    """Read one dedicated single-parameter Optuna experiment."""
-
+def read_completed_trials(log_path: Path) -> list[dict]:
+    """Read the final validation score and sampled parameters of each trial."""
     text = log_path.read_text(encoding="utf-8")
-    trials = []
-
-    for match in TRIAL_PATTERN.finditer(text):
-        parameters = ast.literal_eval(match["parameters"])
-
-        if parameter not in parameters:
-            raise ValueError(
-                f"Trial {match['trial']} in {log_path.name} "
-                f"does not contain {parameter!r}."
-            )
-
-        trials.append(
-            {
-                "trial": int(match["trial"]),
-                "value": parameters[parameter],
-                "accuracy": round(float(match["accuracy"]), 2),
-            }
-        )
-
+    trials = [
+        {
+            "trial": int(match["trial"]),
+            "parameters": ast.literal_eval(match["parameters"]),
+            "accuracy": float(match["accuracy"]),
+        }
+        for match in TRIAL_PATTERN.finditer(text)
+    ]
     if not trials:
-        raise ValueError(
-            f"No completed trials found in {log_path}"
-        )
+        raise ValueError(f"No completed trials found in {log_path}")
+    return sorted(trials, key=lambda trial: trial["trial"])
 
-    trials.sort(key=lambda trial: trial["trial"])
+
+def read_single_parameter_trials(log_path: Path, parameter: str) -> list[dict]:
+    """Read one dedicated single-parameter Optuna experiment."""
+    trials = []
+    for trial in read_completed_trials(log_path):
+        if parameter not in trial["parameters"]:
+            raise ValueError(
+                f"Trial {trial['trial']} in {log_path.name} does not contain {parameter!r}."
+            )
+        trials.append({
+            "trial": trial["trial"],
+            "value": trial["parameters"][parameter],
+            "accuracy": round(trial["accuracy"], 2),
+        })
     return trials
 
 
@@ -94,9 +97,41 @@ def style_axis(axis) -> None:
     axis.spines[["left", "bottom"]].set_color("#9BA9B5")
 
 
+def plot_joint_search_history(log_path: Path, output_dir: Path, copies: int) -> None:
+    """Plot final validation accuracy and the running best for the joint search."""
+    trials = read_completed_trials(log_path)
+    numbers = [trial["trial"] for trial in trials]
+    accuracies = [trial["accuracy"] for trial in trials]
+    best = max(trials, key=lambda trial: trial["accuracy"])
+
+    figure, axis = plt.subplots(figsize=(8.8, 4.8), layout="constrained")
+    axis.set_title(f"number-of-copies=3 Hyperparameter Search", fontweight="semibold")
+    axis.set_xlabel("Optuna trial")
+    axis.set_ylabel("Final-epoch validation accuracy (%)")
+    axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+    axis.margins(y=0.13)
+    style_axis(axis)
+
+    axis.scatter(numbers, accuracies, label="Completed trial", color="#4D8DA3",
+                 edgecolor="white", linewidth=0.6, s=44, zorder=3)
+    axis.step(numbers, list(accumulate(accuracies, max)), where="post",
+              label="Best so far", color="#173A54", linewidth=1.8)
+    axis.scatter(best["trial"], best["accuracy"], marker="D", color="#B84730",
+                 edgecolor="white", linewidth=0.8, s=80, zorder=4)
+    axis.text(0.02, 0.96, f"Best trial {best['trial']} · {best['accuracy']:.2f}%",
+              transform=axis.transAxes, va="top", color="#B84730")
+    axis.legend(loc="lower right", frameon=False)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    figure.savefig(output_dir / f"copy{copies}_joint_search_history.png",
+                   dpi=300, facecolor="white")
+    plt.close(figure)
+
+
 def plot_single_parameter_results(
     log_dir: Path,
     output_dir: Path,
+    copies: int,
 ) -> None:
     """Plot only the dedicated single-parameter experiments."""
 
@@ -109,7 +144,7 @@ def plot_single_parameter_results(
     )
 
     figure.suptitle(
-        "number-of-copies=1: Single-Parameter Refinement",
+        f"Single-parameter refinement (copies = {copies})",
         fontweight="semibold",
     )
     figure.supylabel(
@@ -118,7 +153,7 @@ def plot_single_parameter_results(
 
     for axis, search in zip(axes.flat, SEARCHES):
         trials = read_single_parameter_trials(
-            log_dir / search["log"],
+            log_dir / f"optuna_copy{copies}_{search['log_suffix']}.log",
             search["parameter"],
         )
 
@@ -193,8 +228,8 @@ def plot_single_parameter_results(
             search["label"],
             loc="left",
         )
-        axis.set_ylim(48, 88)
-        axis.set_yticks([50, 60, 70, 80])
+        axis.set_ylim(48, 92)
+        axis.set_yticks([50, 60, 70, 80, 90])
         axis.margins(x=0.09)
         style_axis(axis)
 
@@ -204,7 +239,7 @@ def plot_single_parameter_results(
     )
 
     figure.savefig(
-        output_dir / "copy1_single_parameter_results.png",
+        output_dir / f"copy{copies}_single_parameter_results.png",
         dpi=300,
         bbox_inches="tight",
         facecolor="white",
@@ -212,28 +247,16 @@ def plot_single_parameter_results(
     plt.close(figure)
 
 
-def main() -> None:
-    log_dir = (
-        ROOT
-        / "performance_logs"
-        / "copies_1"
-        / "v2"
-    )
-    output_dir = (
-        ROOT
-        / "plots"
-        / "hyperparameter_optimization"
-        / "copy_single_parameter"
-    )
-
-    plot_single_parameter_results(
-        log_dir,
-        output_dir,
-    )
-
-    print(
-        f"Figures saved to: {output_dir}"
-    )
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--copies", type=int, choices=JOINT_LOGS, default=3,
+                        help="Number of HTM copies (default: 3)")
+    copies = parser.parse_args(argv).copies
+    joint_log = ROOT / "performance_logs" / JOINT_LOGS[copies]
+    output_dir = ROOT / "plots" / "hyperparameter_optimization"
+    plot_single_parameter_results(joint_log.parent, output_dir / "copy_single_parameter", copies)
+    plot_joint_search_history(joint_log, output_dir / f"copy{copies}_joint", copies)
+    print(f"Figures saved to: {output_dir}")
 
 
 if __name__ == "__main__":

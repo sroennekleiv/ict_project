@@ -1,19 +1,12 @@
 import numpy as np
 from time import time
-from datetime import datetime
 import json
 from pathlib import Path
 
-from contextlib import redirect_stdout
-from io import StringIO
-
 import keras
 import optuna
-
-from opt_einsum import parser
 from sklearn.feature_selection import SelectKBest
 from sklearn.feature_selection import chi2
-from keras.datasets import imdb
 
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, confusion_matrix
@@ -22,6 +15,10 @@ from PyHierarchicalTsetlinMachineCUDA.tm import MultiClassTsetlinMachine
 import PyHierarchicalTsetlinMachineCUDA.tm as htm
 
 import argparse
+
+# telle antall concept i blader (barplot) - sammen,ulike,context
+#telt opp alt histogram dekke clause
+
 
 def default_args(**kwargs):
         parser = argparse.ArgumentParser()
@@ -328,14 +325,14 @@ else:
                         (htm.OR_ALTERNATIVES, args.number_of_alternatives), # The second layer is an OR group that takes the output of the first layer
                         (htm.AND_ALTERNATIVES, args.number_of_copies) # The third layer is an AND group that takes the output of the second layer and creates copies
                 ),
-                append_negated=True
+                append_negated=False
         )
 
         # Store results (including the rules of the clauses) for each epoch
         results = []
         best_accuracy = float("-inf")
         best_epoch = None
-        best_hierarchy = ""
+        best_state = None
 
         print(f"\nAccuracy over {args.epochs} epochs:\n")
         for e in range(args.epochs):
@@ -368,12 +365,11 @@ else:
                 if result > best_accuracy:
                         best_accuracy = result
                         best_epoch = e + 1
-                        with redirect_stdout(StringIO()) as output:
-                                tm.print_hierarchy(feature_names=selected_phrases)
-                        best_hierarchy = output.getvalue()
+                        best_state = tm.save()
 
-        print(f"\nBeste epoch: {best_epoch} ({best_accuracy:.2f}% accuracy)")
-        print(best_hierarchy, end="")
+        print(f"\nBest epoch: {best_epoch} ({best_accuracy:.2f}% accuracy)", flush=True)
+        tm.load(best_state)
+        tm.print_hierarchy(feature_names=selected_phrases)
 
         #run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         #normal_output = args.metrics_dir / f"normal_run_{run_timestamp}.json"
