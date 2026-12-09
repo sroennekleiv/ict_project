@@ -10,24 +10,22 @@ from pathlib import Path
 from statistics import mean
 
 
-COPY1_TRIAL = (
-    Path(__file__).resolve().parent
-    / "classification_metrics"
-    / "copy1_alt_v2"
-    / "optuna_trial_0014.json"
-)
+PROJECT_DIR = Path(__file__).resolve().parent
+COPY1_TRIAL = PROJECT_DIR / "classification_metrics" / "copy1_alt_v2" / "optuna_trial_0014.json"
+ACCURACY_PLOT = PROJECT_DIR / "plots" / "tm_vs_copy1.png"
+TIMING_PLOT = PROJECT_DIR / "plots" / "tm_epoch_timing.png"
 
 TM_RESULTS = """\
-#1 Accuracy: 82.20% Training: 219.56s Testing: 5.14s
-#2 Accuracy: 83.48% Training: 199.93s Testing: 5.06s
-#3 Accuracy: 84.51% Training: 194.07s Testing: 5.24s
-#4 Accuracy: 84.71% Training: 191.01s Testing: 4.93s
-#5 Accuracy: 85.25% Training: 187.46s Testing: 5.02s
-#6 Accuracy: 85.64% Training: 187.11s Testing: 4.94s
-#7 Accuracy: 85.94% Training: 177.90s Testing: 5.36s
-#8 Accuracy: 86.27% Training: 179.38s Testing: 5.06s
-#9 Accuracy: 85.45% Training: 177.23s Testing: 4.88s
-#10 Accuracy: 86.81% Training: 176.77s Testing: 5.10s
+#1 Accuracy: 81.22% Training: 93.32s Testing: 3.74s
+#2 Accuracy: 82.20% Training: 93.04s Testing: 3.65s
+#3 Accuracy: 82.54% Training: 93.27s Testing: 3.66s
+#4 Accuracy: 83.26% Training: 94.45s Testing: 3.72s
+#5 Accuracy: 84.01% Training: 92.91s Testing: 3.65s
+#6 Accuracy: 83.79% Training: 92.21s Testing: 3.65s
+#7 Accuracy: 84.03% Training: 89.60s Testing: 3.67s
+#8 Accuracy: 84.26% Training: 90.79s Testing: 3.77s
+#9 Accuracy: 84.11% Training: 94.99s Testing: 3.80s
+#10 Accuracy: 84.80% Training: 96.76s Testing: 3.82s
 """
 
 EPOCH_LINE = re.compile(
@@ -72,18 +70,10 @@ def summarize(results: list[EpochResult]) -> tuple[str, ...]:
     for field in ("training_seconds", "evaluation_seconds"):
         values = [getattr(row, field) for row in results]
         times.append("Unavailable" if None in values else f"{mean(values):.2f} s")
-    return (
-        f"{scores[-1]:.2f}%",
-        f"{mean(scores):.2f}%",
-        f"{max(scores):.2f}%",
-        *times,
-    )
+    return (f"{scores[-1]:.2f}%", f"{mean(scores):.2f}%", f"{max(scores):.2f}%", *times)
 
-def plot_accuracy(
-    path: Path,
-    htm: list[EpochResult],
-    tm: list[EpochResult],
-) -> None:
+
+def plot_accuracy(path: Path, htm, tm) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -94,15 +84,8 @@ def plot_accuracy(
         (f"One-copy HTM", htm, "#087F8C", "o"),
         (f"Standard TM", tm, "#A36114", "s"),
     ):
-        ax.plot(
-            [row.epoch for row in results],
-            [row.accuracy_pct for row in results],
-            label=label,
-            color=color,
-            marker=marker,
-            linewidth=1.8,
-        )
-
+        ax.plot([row.epoch for row in results], [row.accuracy_pct for row in results],
+                label=label, color=color, marker=marker, linewidth=1.8)
     ax.set(xlabel="Epoch", ylabel="Accuracy (%)", title="One-copy HTM and standard TM")
     ax.set_xticks([row.epoch for row in htm])
     ax.grid(axis="y", color="#DDE4EA")
@@ -124,34 +107,22 @@ def plot_timing(
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(
-        1, 2, figsize=(8.5, 3.7), layout="constrained", sharex=True
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.7), layout="constrained", sharex=True)
     fig.suptitle("Runtime per epoch" if htm else "Standard TM runtime per epoch")
     series = [("Standard TM", tm, "#A36114", "s")]
     if htm:
         series.append(("One-copy HTM", htm, "#087F8C", "o"))
 
-    panels = (
-        ("Training", "training_seconds"),
-        ("Evaluation", "evaluation_seconds"),
-    )
-    for axis, (title, field) in zip(axes, panels):
+    for axis, (title, field) in zip(axes, (("Training", "training_seconds"),
+                                           ("Evaluation", "evaluation_seconds"))):
         for label, results, color, marker in series:
-            axis.plot(
-                [row.epoch for row in results],
-                [getattr(row, field) for row in results],
-                label=label,
-                color=color,
-                marker=marker,
-                linewidth=1.8,
-            )
+            axis.plot([row.epoch for row in results], [getattr(row, field) for row in results],
+                      label=label, color=color, marker=marker, linewidth=1.8)
         axis.set(xlabel="Epoch", ylabel="Time (s)", title=title)
         axis.set_xticks([row.epoch for row in tm])
         axis.grid(axis="y", color="#DDE4EA")
         axis.set_axisbelow(True)
         axis.spines[["top", "right"]].set_visible(False)
-
     if htm:
         axes[0].legend(frameon=False)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,70 +132,45 @@ def plot_timing(
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--tm-log", type=Path, help="Use a TM run log instead of the supplied results"
-    )
-    parser.add_argument(
-        "--tm-split", choices=("validation", "test"), help="Evaluation split of the TM run"
-    )
-    parser.add_argument(
-        "--htm-log", type=Path, help="Use a one-copy HTM run log instead of trial 14"
-    )
-    parser.add_argument(
-        "--htm-split", choices=("validation", "test"), help="Evaluation split of --htm-log"
-    )
-    parser.add_argument(
-        "--plot", type=Path, metavar="PATH", help="Save an epoch accuracy figure"
-    )
-    parser.add_argument(
-        "--timing-plot", type=Path, metavar="PATH",
-        help="Save training and evaluation time by epoch",
-    )
+    parser.add_argument("--tm-log", type=Path, help="Use a TM run log instead of the supplied results")
+    parser.add_argument("--tm-split", choices=("validation", "test"),
+                        help="Evaluation split used by the TM run")
+    parser.add_argument("--htm-log", type=Path, help="Use a one-copy HTM run log instead of trial 14")
+    parser.add_argument("--htm-split", choices=("validation", "test"),
+                        help="Evaluation split used by --htm-log, if known")
+    parser.add_argument("--plot", type=Path, metavar="PATH", default=ACCURACY_PLOT,
+                        help="Accuracy figure path (default: plots/tm_vs_copy1.png)")
+    parser.add_argument("--timing-plot", type=Path, metavar="PATH", default=TIMING_PLOT,
+                        help="Timing figure path (default: plots/tm_epoch_timing.png)")
     args = parser.parse_args(argv)
-
-    if bool(args.htm_log) != bool(args.htm_split):
-        parser.error("--htm-log and --htm-split must be supplied together")
+    if args.htm_split and not args.htm_log:
+        parser.error("--htm-split applies to a custom --htm-log")
 
     try:
-        tm_text = args.tm_log.read_text(encoding="utf-8") if args.tm_log else TM_RESULTS
-        tm = parse_run_log(tm_text)
-        htm = (
-            parse_run_log(args.htm_log.read_text(encoding="utf-8"))
-            if args.htm_log
-            else load_copy1_trial()
-        )
+        tm = parse_run_log(args.tm_log.read_text(encoding="utf-8") if args.tm_log else TM_RESULTS)
+        htm = (parse_run_log(args.htm_log.read_text(encoding="utf-8"))
+               if args.htm_log else load_copy1_trial())
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-
     if [row.epoch for row in htm] != [row.epoch for row in tm]:
         parser.error("The two runs must have the same epochs.")
 
     print(f"One-copy HTM vs. standard TM")
-
     print(f"\n{'Epoch':>5}  {'HTM accuracy':>12}  {'TM accuracy':>12}")
     for htm_epoch, tm_epoch in zip(htm, tm):
-        print(
-            f"{htm_epoch.epoch:>5}  {htm_epoch.accuracy_pct:>11.2f}%  "
-            f"{tm_epoch.accuracy_pct:>11.2f}%"
-        )
+        print(f"{htm_epoch.epoch:>5}  {htm_epoch.accuracy_pct:>11.2f}%  "
+              f"{tm_epoch.accuracy_pct:>11.2f}%")
 
     print(f"\n{'Metric':<23}  {'One-copy HTM':>13}  {'Standard TM':>13}")
-    metrics = (
-        "Final-epoch accuracy",
-        "Mean epoch accuracy",
-        "Peak epoch accuracy",
-        "Mean training time",
-        "Mean evaluation time",
-    )
+    metrics = ("Final-epoch accuracy", "Mean epoch accuracy", "Peak epoch accuracy",
+               "Mean training time", "Mean evaluation time")
     for metric, htm_value, tm_value in zip(metrics, summarize(htm), summarize(tm)):
         print(f"{metric:<23}  {htm_value:>13}  {tm_value:>13}")
 
-    if args.plot:
-        plot_accuracy(args.plot, htm, tm)
-        print(f"\nSaved {args.plot.resolve()}")
-    if args.timing_plot:
-        plot_timing(args.timing_plot, tm, htm if args.htm_log else None)
-        print(f"\nSaved {args.timing_plot.resolve()}")
+    plot_accuracy(args.plot, htm, tm)
+    print(f"\nSaved {args.plot.resolve()}")
+    plot_timing(args.timing_plot, tm, htm if args.htm_log else None)
+    print(f"\nSaved {args.timing_plot.resolve()}")
 
 
 if __name__ == "__main__":
