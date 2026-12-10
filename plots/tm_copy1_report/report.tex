@@ -1,0 +1,16 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,graphicx}
+\begin{document}
+\section*{TM and one-copy HTM results}
+TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.
+
+The HTM configuration uses $T=138$, $s=19.90672706910769$,
+a literal budget of 34 and 958 OR alternatives.
+Metrics are recomputed from confusion-matrix counts to retain precision.
+The available data contain one run per model. Repeated-run uncertainty,
+paired prediction tests and model-size comparisons require additional measurements.
+\input{tables.tex}
+\clearpage
+\input{figures.tex}
+\end{document}

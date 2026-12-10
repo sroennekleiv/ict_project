@@ -1,0 +1,146 @@
+Downloading dataset...
+Producing bit representation...
+Selecting features...
+
+Accuracy over 10 epochs:
+
+#1 Accuracy: 81.22% Training: 89.46s Testing: 3.67s
+              precision    recall  f1-score   support
+
+    negative     0.7948    0.8415    0.8175     12500
+    positive     0.8316    0.7828    0.8065     12500
+
+    accuracy                         0.8122     25000
+   macro avg     0.8132    0.8122    0.8120     25000
+weighted avg     0.8132    0.8122    0.8120     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        10519      1981
+positive         2715      9785
+#2 Accuracy: 82.20% Training: 88.35s Testing: 3.61s
+              precision    recall  f1-score   support
+
+    negative     0.7985    0.8613    0.8287     12500
+    positive     0.8495    0.7827    0.8147     12500
+
+    accuracy                         0.8220     25000
+   macro avg     0.8240    0.8220    0.8217     25000
+weighted avg     0.8240    0.8220    0.8217     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        10766      1734
+positive         2716      9784
+#3 Accuracy: 82.54% Training: 88.58s Testing: 3.61s
+              precision    recall  f1-score   support
+
+    negative     0.8152    0.8415    0.8281     12500
+    positive     0.8362    0.8092    0.8225     12500
+
+    accuracy                         0.8254     25000
+   macro avg     0.8257    0.8254    0.8253     25000
+weighted avg     0.8257    0.8254    0.8253     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        10519      1981
+positive         2385     10115
+#4 Accuracy: 83.26% Training: 87.35s Testing: 3.67s
+              precision    recall  f1-score   support
+
+    negative     0.8115    0.8665    0.8381     12500
+    positive     0.8568    0.7987    0.8267     12500
+
+    accuracy                         0.8326     25000
+   macro avg     0.8341    0.8326    0.8324     25000
+weighted avg     0.8341    0.8326    0.8324     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        10831      1669
+positive         2516      9984
+#5 Accuracy: 84.01% Training: 87.41s Testing: 3.62s
+              precision    recall  f1-score   support
+
+    negative     0.8237    0.8655    0.8441     12500
+    positive     0.8583    0.8147    0.8360     12500
+
+    accuracy                         0.8401     25000
+   macro avg     0.8410    0.8401    0.8400     25000
+weighted avg     0.8410    0.8401    0.8400     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        10819      1681
+positive         2316     10184
+#6 Accuracy: 83.79% Training: 86.88s Testing: 3.61s
+              precision    recall  f1-score   support
+
+    negative     0.8067    0.8887    0.8457     12500
+    positive     0.8761    0.7870    0.8292     12500
+
+    accuracy                         0.8379     25000
+   macro avg     0.8414    0.8379    0.8375     25000
+weighted avg     0.8414    0.8379    0.8375     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        11109      1391
+positive         2662      9838
+#7 Accuracy: 84.03% Training: 86.66s Testing: 3.67s
+              precision    recall  f1-score   support
+
+    negative     0.8030    0.9019    0.8496     12500
+    positive     0.8881    0.7787    0.8298     12500
+
+    accuracy                         0.8403     25000
+   macro avg     0.8456    0.8403    0.8397     25000
+weighted avg     0.8456    0.8403    0.8397     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        11274      1226
+positive         2766      9734
+#8 Accuracy: 84.26% Training: 86.24s Testing: 3.61s
+              precision    recall  f1-score   support
+
+    negative     0.8075    0.8998    0.8512     12500
+    positive     0.8869    0.7854    0.8331     12500
+
+    accuracy                         0.8426     25000
+   macro avg     0.8472    0.8426    0.8421     25000
+weighted avg     0.8472    0.8426    0.8421     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        11248      1252
+positive         2682      9818
+#9 Accuracy: 84.11% Training: 86.21s Testing: 3.62s
+              precision    recall  f1-score   support
+
+    negative     0.8014    0.9070    0.8509     12500
+    positive     0.8929    0.7752    0.8299     12500
+
+    accuracy                         0.8411     25000
+   macro avg     0.8472    0.8411    0.8404     25000
+weighted avg     0.8472    0.8411    0.8404     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        11338      1162
+positive         2810      9690
+#10 Accuracy: 84.80% Training: 85.91s Testing: 3.64s
+              precision    recall  f1-score   support
+
+    negative     0.8214    0.8894    0.8540     12500
+    positive     0.8794    0.8066    0.8414     12500
+
+    accuracy                         0.8480     25000
+   macro avg     0.8504    0.8480    0.8477     25000
+weighted avg     0.8504    0.8480    0.8477     25000
+
+Confusion matrix (rows: actual, columns: predicted)
+             negative  positive
+negative        11118      1382
+positive         2418     10082

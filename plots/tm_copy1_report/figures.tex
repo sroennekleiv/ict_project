@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{epoch_metrics.pdf}
+\caption{Accuracy and macro F1 across training epochs. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{fig:tm-copy1-epoch-metrics}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{class_recall.pdf}
+\caption{Class recall across training epochs. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{fig:tm-copy1-class-recall}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{confusion_matrices.pdf}
+\caption{Confusion matrices at epoch 10. Cells show counts and row percentages. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{fig:tm-copy1-confusion-matrices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{tm_runtime.pdf}
+\caption{Epoch timings and accuracy against cumulative training time. Cumulative time includes training only. Recorded training and evaluation times in seconds. Missing timings are shown as dashes. Preprocessing time is excluded. TM and HTM use CPU and CUDA implementations, respectively. Hardware equivalence has not been verified.}
+\label{fig:tm-copy1-tm-runtime}
+\end{figure}

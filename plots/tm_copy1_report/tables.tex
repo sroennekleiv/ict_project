@@ -1,0 +1,78 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Epoch metrics in percent. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{tab:tm-copy1-epochs}
+\begin{tabular}{rrrrr}
+\toprule
+Epoch & TM accuracy & HTM accuracy & TM macro F1 & HTM macro F1 \\
+\midrule
+1 & 81.22 & 70.52 & 81.20 & 68.26 \\
+2 & 82.20 & 80.80 & 82.17 & 80.58 \\
+3 & 82.54 & 81.29 & 82.53 & 81.13 \\
+4 & 83.26 & 83.51 & 83.24 & 83.49 \\
+5 & 84.01 & 83.21 & 84.00 & 83.15 \\
+6 & 83.79 & 81.58 & 83.75 & 81.36 \\
+7 & 84.03 & 83.43 & 83.97 & 83.37 \\
+8 & 84.26 & 81.77 & 84.21 & 81.55 \\
+9 & 84.11 & 83.93 & 84.04 & 83.90 \\
+10 & 84.80 & 83.77 & 84.77 & 83.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Classification metrics at epoch 10. Scores are percentages, computed from the saved confusion matrices. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{tab:tm-copy1-classes}
+\begin{tabular}{llrrrr}
+\toprule
+Model / split & Class & Precision & Recall & F1 & Support \\
+\midrule
+TM (test) & negative & 82.14 & 88.94 & 85.40 & 12500 \\
+TM (test) & positive & 87.94 & 80.66 & 84.14 & 12500 \\
+HTM copy 1 (test) & negative & 81.50 & 87.38 & 84.34 & 12500 \\
+HTM copy 1 (test) & positive & 86.40 & 80.16 & 83.16 & 12500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Confusion-matrix counts at epoch 10. TM uses the test split (25,000 reviews). One-copy HTM uses the test split (25,000 reviews). Results describe the supplied runs on their respective evaluation sets.}
+\label{tab:tm-copy1-confusion}
+\begin{tabular}{llrr}
+\toprule
+Model / split & Actual class & Predicted negative & Predicted positive \\
+\midrule
+TM (test) & negative & 11118 & 1382 \\
+TM (test) & positive & 2418 & 10082 \\
+HTM copy 1 (test) & negative & 10923 & 1577 \\
+HTM copy 1 (test) & positive & 2480 & 10020 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Recorded training and evaluation times in seconds. Missing timings are shown as dashes. Preprocessing time is excluded. TM and HTM use CPU and CUDA implementations, respectively. Hardware equivalence has not been verified.}
+\label{tab:tm-copy1-runtime}
+\begin{tabular}{lrrrr}
+\toprule
+Epoch & TM train & HTM train & TM eval & HTM eval \\
+\midrule
+1 & 89.46 & 43.23 & 3.67 & 9.14 \\
+2 & 88.35 & 41.78 & 3.61 & 9.23 \\
+3 & 88.58 & 41.73 & 3.61 & 9.29 \\
+4 & 87.35 & 41.39 & 3.67 & 9.31 \\
+5 & 87.41 & 41.16 & 3.62 & 9.36 \\
+6 & 86.88 & 40.95 & 3.61 & 9.35 \\
+7 & 86.66 & 40.76 & 3.67 & 9.39 \\
+8 & 86.24 & 40.68 & 3.61 & 9.35 \\
+9 & 86.21 & 40.59 & 3.62 & 9.36 \\
+10 & 85.91 & 40.46 & 3.64 & 9.37 \\
+Total & 873.05 & 412.73 & 36.33 & 93.15 \\
+Mean & 87.30 & 41.27 & 3.63 & 9.32 \\
+\bottomrule
+\end{tabular}
+\end{table}

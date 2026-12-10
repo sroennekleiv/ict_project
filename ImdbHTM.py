@@ -17,8 +17,7 @@ import PyHierarchicalTsetlinMachineCUDA.tm as htm
 import argparse
 
 # telle antall concept i blader (barplot) - sammen,ulike,context
-#telt opp alt histogram dekke clause
-
+# telt opp alt histogram dekke clause
 
 def default_args(**kwargs):
         parser = argparse.ArgumentParser()
@@ -28,7 +27,7 @@ def default_args(**kwargs):
         parser.add_argument("--T", default=138, type=int)
         parser.add_argument("--s", default=19.90672706910769, type=float)
         parser.add_argument("--literal-budget", default=34, type=int) # Number of literals in the first layer of the hierarchy
-        parser.add_argument("--number-of-alternatives", default=564, type=int) # Number of alternatives in the second layer of the hierarchy
+        parser.add_argument("--number-of-alternatives", default=958, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
         parser.add_argument("--number_of_copies", default=1, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
@@ -325,7 +324,7 @@ else:
                         (htm.OR_ALTERNATIVES, args.number_of_alternatives), # The second layer is an OR group that takes the output of the first layer
                         (htm.AND_ALTERNATIVES, args.number_of_copies) # The third layer is an AND group that takes the output of the second layer and creates copies
                 ),
-                append_negated=False
+                append_negated=True
         )
 
         # Store results (including the rules of the clauses) for each epoch
@@ -368,26 +367,26 @@ else:
                         best_state = tm.save()
 
         print(f"\nBest epoch: {best_epoch} ({best_accuracy:.2f}% accuracy)", flush=True)
-        tm.load(best_state)
-        tm.print_hierarchy(feature_names=selected_phrases)
+        #tm.load(best_state)
+        #tm.print_hierarchy(feature_names=selected_phrases)
 
         #run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        #normal_output = args.metrics_dir / f"normal_run_{run_timestamp}.json"
+        normal_output = args.metrics_dir / f"copy1_htm_comparison.json"
         
-        #save_metrics(
-        #        normal_output,
-        #        {
-        #               "mode": "normal",
-        #                "configuration": {
-        #                        "T": args.T,
-        #                        "s": args.s,
-        #                        "literal_budget": args.literal_budget,
-        #                        "number_of_alternatives": args.number_of_alternatives,
-        #                        "number_of_copies": args.number_of_copies,
-        #                        "append_negated": True,
-        #                },
-        #                "epochs": results,
-        #        },
-        #)
-        #print(f"Stored run metrics in {normal_output}")
+        save_metrics(
+                normal_output,
+                {
+                       "mode": "normal",
+                        "configuration": {
+                                "T": args.T,
+                                "s": args.s,
+                                "literal_budget": args.literal_budget,
+                                "number_of_alternatives": args.number_of_alternatives,
+                                "number_of_copies": args.number_of_copies,
+                                "append_negated": True,
+                        },
+                        "epochs": results,
+                },
+        )
+        print(f"Stored run metrics in {normal_output}")
         print("----------------------------------------------------------------------------------------------")

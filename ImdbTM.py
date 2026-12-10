@@ -2,6 +2,7 @@ import numpy as np
 import keras
 from sklearn.feature_selection import SelectKBest
 from sklearn.feature_selection import chi2
+from sklearn.metrics import classification_report, confusion_matrix
 from keras.datasets import imdb
 from pyTsetlinMachine.tm import MultiClassTsetlinMachine
 import pyTsetlinMachine.tm as tm
@@ -14,6 +15,8 @@ NUM_WORDS=5000
 INDEX_FROM=2 
 
 FEATURES=5000
+CLASS_LABELS = (0, 1)
+CLASS_NAMES = ("negative", "positive")
 
 print("Downloading dataset...")
 
@@ -122,7 +125,23 @@ for i in range(10):
         stop_training = time()
 
         start_testing = time()
-        result = 100*(tm.predict(X_test) == Y_test).mean()
+        predictions = tm.predict(X_test)
+        result = 100 * (predictions == Y_test).mean()
         stop_testing = time()
 
         print("#%d Accuracy: %.2f%% Training: %.2fs Testing: %.2fs" % (i+1, result, stop_training-start_training, stop_testing-start_testing))
+        print(
+                classification_report(
+                        Y_test,
+                        predictions,
+                        labels=CLASS_LABELS,
+                        target_names=CLASS_NAMES,
+                        digits=4,
+                        zero_division=0,
+                )
+        )
+        matrix = confusion_matrix(Y_test, predictions, labels=CLASS_LABELS)
+        print("Confusion matrix (rows: actual, columns: predicted)")
+        print("             negative  positive")
+        print(f"negative     {matrix[0, 0]:8d}  {matrix[0, 1]:8d}")
+        print(f"positive     {matrix[1, 0]:8d}  {matrix[1, 1]:8d}")
