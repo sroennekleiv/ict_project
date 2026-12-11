@@ -24,12 +24,12 @@ def default_args(**kwargs):
         parser.add_argument("--epochs", default=10, type=int)
         parser.add_argument("--number-of-clauses", default=2, type=int)
         parser.add_argument("--number-of-examples", default=10000, type=int) # Number of training and testing examples
-        parser.add_argument("--T", default=2275, type=int)
-        parser.add_argument("--s", default=29.02678263015862, type=float)
-        parser.add_argument("--literal-budget", default=220, type=int) # Number of literals in the first layer of the hierarchy
-        parser.add_argument("--number-of-alternatives", default=313, type=int) # Number of alternatives in the second layer of the hierarchy
+        parser.add_argument("--T", default=529, type=int)
+        parser.add_argument("--s", default=14.592081379393736, type=float)
+        parser.add_argument("--literal-budget", default=43, type=int) # Number of literals in the first layer of the hierarchy
+        parser.add_argument("--number-of-alternatives", default=250, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
-        parser.add_argument("--number_of_copies", default=3, type=int) # Synonym grupper
+        parser.add_argument("--number_of_copies", default=2, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
         parser.add_argument("--optuna-search", action="store_true")
         parser.add_argument("--trials", default=25, type=int)
@@ -371,7 +371,7 @@ else:
         #tm.print_hierarchy(feature_names=selected_phrases)
 
         #run_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        normal_output = args.metrics_dir / f"copy1_htm_comparison.json"
+        normal_output = args.metrics_dir / f"copy2_htm_comparison.json"
         
         save_metrics(
                 normal_output,
