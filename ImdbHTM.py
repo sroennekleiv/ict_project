@@ -24,12 +24,12 @@ def default_args(**kwargs):
         parser.add_argument("--epochs", default=10, type=int)
         parser.add_argument("--number-of-clauses", default=2, type=int)
         parser.add_argument("--number-of-examples", default=10000, type=int) # Number of training and testing examples
-        parser.add_argument("--T", default=138, type=int)
-        parser.add_argument("--s", default=19.90672706910769, type=float)
-        parser.add_argument("--literal-budget", default=34, type=int) # Number of literals in the first layer of the hierarchy
-        parser.add_argument("--number-of-alternatives", default=958, type=int) # Number of alternatives in the second layer of the hierarchy
+        parser.add_argument("--T", default=2275, type=int)
+        parser.add_argument("--s", default=29.02678263015862, type=float)
+        parser.add_argument("--literal-budget", default=220, type=int) # Number of literals in the first layer of the hierarchy
+        parser.add_argument("--number-of-alternatives", default=313, type=int) # Number of alternatives in the second layer of the hierarchy
         parser.add_argument("--number-of-elements", default=2500, type=int) # Number of unique integers
-        parser.add_argument("--number_of_copies", default=1, type=int) # Synonym grupper
+        parser.add_argument("--number_of_copies", default=3, type=int) # Synonym grupper
         parser.add_argument("--noise", default=0.0, type=float)
         parser.add_argument("--optuna-search", action="store_true")
         parser.add_argument("--trials", default=25, type=int)
